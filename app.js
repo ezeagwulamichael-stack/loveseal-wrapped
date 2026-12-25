@@ -127,13 +127,15 @@ const countUp = el => {
   requestAnimationFrame(step);
 };
 const SPEAKER = on => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l6 5V4L7 9Z" fill="currentColor"/><path d="${on ? 'M16.500 8.500q3.500 3.500 0 7M19 5.500q6 6.500 0 13' : 'M17 9.500l5 5M22 9.500l-5 5'}" fill="none" stroke="currentColor" stroke-width="2.400" stroke-linecap="round"/></svg>`;
+/* fetch a clip before it is needed, so it starts straight away */
+let warm = null; const warmUp = i => { const m = W.moments.list[i]; if (!m?.clip) return; warm = document.createElement('video'); warm.muted = true; warm.preload = 'auto'; warm.src = m.clip; };
 const showMoment = i => {
   mom = i; const m = W.moments.list[i], r = $('#reel');
   r.innerHTML = (m.clip ? `<video src="${esc(m.clip)}" autoplay playsinline></video>` : '') + `<button id="sound">${SPEAKER(loud)}<span>${loud ? 'Sound on' : 'Tap for sound'}</span></button>`;
   const v = r.querySelector('video');
   if (v) { v.muted = !loud; v.play().catch(() => { v.muted = true; v.play().catch(() => {}); }); v.onended = () => { if (here('moments')) showMoment((mom + 1) % W.moments.list.length); }; }
   $('#sound').onclick = () => { loud = !loud; if (v) { v.muted = !loud; v.play().catch(() => {}); } $('#sound').innerHTML = SPEAKER(loud) + `<span>${loud ? 'Sound on' : 'Tap for sound'}</span>`; };
-  press('[data-m]', k => k === i);
+  press('[data-m]', k => k === i); setTimeout(() => { if (here('moments') && mom === i) warmUp((i + 1) % W.moments.list.length); }, 1500);
 };
 const showPersona = i => { who = i; const x = W.personas.list[i], mine = i === persona(); $('#hero>img').src = ART.poster(x.face); $('#ptitle').textContent = mine ? `${name()}, ${W.personas.mine}` : W.personas.others; $('#pname').textContent = x.name; $('#pline').textContent = x.line; $('#persona').classList.toggle('mine', mine); press('[data-p]', k => k === i); pop($('#hero')); };
 const verdict = n => { const p = n / max; return p === 1 ? 'Every single one. Are you the building?' : p > .85 ? 'Your seat knows you by name.' : p > .6 ? 'Consistent! The ushers save you a smile.' : p > .3 ? 'We saw you. We want to see more of you.' : 'Every Sunday counted. Come back soon.'; };
@@ -169,6 +171,7 @@ const go = i => {
   if (id === 'hello') els[0].classList.remove('open'); $('#letter').inert = true;
   if (id === 'numbers') countUp(els[i]);
   if (id === 'persona') showPersona(persona());
+  if (i === FIRST) warmUp(0);
   if (id === 'moments') showMoment(0);
   if (id === 'card') makeCard();
   scenes(); try { history.replaceState(null, '', '#' + id); } catch {}
