@@ -8,7 +8,7 @@ const SEAL = '<img src="images/seal.png" alt="">';
 const pic = s => !s ? 'images/seal.png' : s.startsWith('art:') ? ART.poster(s.slice(4)) : s;
 
 /* the two questions whose options come from lists further down the content file */
-W.saying.list = W.sayings.list.filter(Boolean).map(text => ({ text }));
+W.saying.list = W.sayings.list.filter(x => x.text).map(x => ({ text: x.text, img: x.full || x.img }));
 W.relive.list = W.calendar.list.map(x => ({ text: x.name, img: x.img }));
 
 /* ---------- answers: kept on this phone only ---------- */
@@ -64,7 +64,7 @@ const slides = [
     <ul class="rows">${li(W.moments.list, (x, i) => `<button data-m="${i}"><b>${i + 1}</b><span>${esc(x.name)}</span></button>`)}</ul></div>${foot(W.moments.note)}` },
 
   { id: 'sayings', bg: 'mustard', fg: 'night', html: `
-    <div class="main"><h2 class="in">${esc(W.sayings.title)}</h2><ol class="rank">${(() => { let k = 0; return li(W.sayings.list, (x, i) => `<div class="${/h{4}/.test(x) ? 'scream' : ''}"${x ? ` data-s="${esc(x)}"` : ''}><span class="no">${i + 1}</span>${x ? `<q>${esc(x)}<small>${SEAL}${esc(W.sayings.mine)}</small></q>` : `<span class="empty">${esc(W.sayings.empty[k++ % W.sayings.empty.length])}</span>`}</div>`); })()}</ol></div>${foot(W.sayings.note)}` },
+    <div class="main"><h2 class="in">${esc(W.sayings.title)}</h2><ol class="rank">${(() => { let k = 0; return li(W.sayings.list, (x, i) => `<div class="${/h{4}/.test(x.text) ? 'scream' : ''}"${x.text ? ` data-s="${esc(x.text)}"` : ''}><span class="no">${i + 1}</span>${x.text ? `${x.img ? `<img class="av" src="${esc(pic(x.img))}" alt="">` : ''}<q>${esc(x.text)}<small>${SEAL}${esc(W.sayings.mine)}</small></q>` : `<span class="empty">${esc(W.sayings.empty[k++ % W.sayings.empty.length])}</span>`}</div>`); })()}</ol></div>${foot(W.sayings.note)}` },
 
   { id: 'calendar', bg: 'lilac', fg: 'night', html: `
     <div class="main"><div><h2 class="in">${esc(W.calendar.title)}</h2><p class="ask in" style="margin-top:8px">${esc(W.calendar.ask)}</p></div><ol class="rank">${li(W.calendar.list, (x, i) => `<button data-e="${i}"><span class="pic"><img src="${esc(pic(x.img))}" alt=""></span><span class="sm"><strong>${esc(x.name)}</strong>${esc(x.line)}</span><span class="tick">${SEAL}<b></b></span></button>`)}</ol></div>${foot(W.calendar.note)}` },
@@ -116,7 +116,7 @@ const scenes = () => { slides.forEach((s, i) => { if (Math.abs(i - cur) > 1) els
 addEventListener('resize', () => scenes());
 
 /* ---------- pieces that change ---------- */
-let mom = 0, who = 0, team = 0, disc = 0, loud = false, dark = false;
+let mom = 0, who = 0, team = 0, disc = 0, loud = false, chose = false, dark = false;
 const pop = el => { el.classList.remove('pop'); void el.offsetWidth; el.classList.add('pop'); };
 const press = (q, f) => $$(q).forEach((b, i) => b.setAttribute('aria-pressed', !!f(i, b)));
 /* when the last two answers agree they decide the persona; otherwise the first one does */
@@ -131,10 +131,10 @@ const SPEAKER = on => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9
 let warm = null; const warmUp = i => { const m = W.moments.list[i]; if (!m?.clip) return; warm = document.createElement('video'); warm.muted = true; warm.preload = 'auto'; warm.src = m.clip; };
 const showMoment = i => {
   mom = i; const m = W.moments.list[i], r = $('#reel');
-  r.innerHTML = (m.clip ? `<video src="${esc(m.clip)}" autoplay playsinline></video>` : '') + `<button id="sound">${SPEAKER(loud)}<span>${loud ? 'Sound on' : 'Tap for sound'}</span></button>`;
-  const v = r.querySelector('video');
+  r.innerHTML = (m.clip ? `<video src="${esc(m.clip)}" autoplay playsinline></video>` : '') + (m.silent ? '' : `<button id="sound">${SPEAKER(loud)}<span>${loud ? 'Sound on' : 'Tap for sound'}</span></button>`);
+  const v = r.querySelector('video'); if (v && m.pos) v.style.objectPosition = `50% ${m.pos}`;
   if (v) { v.muted = !loud; v.play().catch(() => { v.muted = true; v.play().catch(() => {}); }); v.onended = () => { if (here('moments')) showMoment((mom + 1) % W.moments.list.length); }; }
-  $('#sound').onclick = () => { loud = !loud; if (v) { v.muted = !loud; v.play().catch(() => {}); } $('#sound').innerHTML = SPEAKER(loud) + `<span>${loud ? 'Sound on' : 'Tap for sound'}</span>`; };
+  if (!m.silent) $('#sound').onclick = () => { loud = !loud; chose = true; if (v) { v.muted = !loud; v.play().catch(() => {}); } $('#sound').innerHTML = SPEAKER(loud) + `<span>${loud ? 'Sound on' : 'Tap for sound'}</span>`; };
   press('[data-m]', k => k === i); setTimeout(() => { if (here('moments') && mom === i) warmUp((i + 1) % W.moments.list.length); }, 1500);
 };
 const showPersona = i => { who = i; const x = W.personas.list[i], mine = i === persona(); $('#hero>img').src = ART.poster(x.face); $('#ptitle').textContent = mine ? `${name()}, ${W.personas.mine}` : W.personas.others; $('#pname').textContent = x.name; $('#pline').textContent = x.line; $('#persona').classList.toggle('mine', mine); press('[data-p]', k => k === i); pop($('#hero')); };
@@ -218,13 +218,14 @@ $$('[data-q]').forEach(b => b.onclick = () => {
   const done = () => { if (!busy) return; busy = false; if (cur === at) go(cur + 1); const s = $('#shot'); s.classList.add('bye'); setTimeout(() => { s.hidden = true; s.classList.remove('bye'); }, 320); };
   setTimeout(() => {
     if (!x.img) return done();
-    const s = $('#shot'), t = setTimeout(done, 1700); s.className = x.img.startsWith('art:') ? 'drawn' : ''; s.innerHTML = `<img src="${esc(pic(x.img))}" alt=""><div><span>${SEAL}</span><p>${esc(x.text)}</p></div>`; s.hidden = false; s.onclick = () => { clearTimeout(t); done(); };
+    const s = $('#shot'), all = [x.img, ...(x.more || [])], t = setTimeout(done, 1700 + (all.length - 1) * 350); s.className = x.img.startsWith('art:') ? 'drawn' : ''; s.innerHTML = `${all.map((p, i) => `<img src="${esc(pic(p))}" alt="" style="--d:${i * .65}s">`).join('')}<div><span>${SEAL}</span><p>${esc(x.text)}</p></div>`; s.hidden = false; s.onclick = () => { clearTimeout(t); done(); };
   }, x.img ? 380 : 750);
 });
 
 /* ---------- the story ---------- */
 $$('[data-p]').forEach(b => b.onclick = () => showPersona(+b.dataset.p));
-$$('[data-m]').forEach(b => b.onclick = () => showMoment(+b.dataset.m));
+/* tapping a moment plays its video with sound, unless the member has already used the sound button */
+$$('[data-m]').forEach(b => b.onclick = () => { if (!chose) loud = true; showMoment(+b.dataset.m); });
 $$('[data-e]').forEach(b => b.onclick = () => flip('events', W.calendar.list[b.dataset.e].name));
 $$('[data-g]').forEach(b => b.onclick = () => { const n = b.dataset.g; flip('songs', n); disc = Math.max(0, A.songs.indexOf(n)); paint(); });
 /* with a mouse, a folder opens as you move onto it (the short wait stops flicker when passing over); on a phone, tap */
@@ -284,5 +285,5 @@ paint();
 const fromHash = () => Math.max(0, slides.findIndex(s => '#' + s.id === location.hash));
 addEventListener('hashchange', () => go(fromHash())); go(fromHash());
 /* fetch the question pictures early, so each one is ready when it fills the screen */
-addEventListener('load', () => setTimeout(() => ['where', 'word', 'without', 'relive'].forEach(q => W[q].list.forEach(x => { if (x.img) new Image().src = pic(x.img); })), 500));
+addEventListener('load', () => setTimeout(() => ['where', 'word', 'without', 'saying', 'relive'].forEach(q => W[q].list.forEach(x => [x.img, ...(x.more || [])].forEach(p => { if (p) new Image().src = pic(p); }))), 500));
 }

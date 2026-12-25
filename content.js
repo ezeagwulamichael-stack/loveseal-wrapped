@@ -68,14 +68,15 @@ window.WRAP = {
 
   /* The tap-to-answer slides. Add, remove or reword any option.
      is:  which persona that answer points to (the "face" words below).
-     img: the picture that fills the screen when it is picked. "art:runner" uses one of our drawings. */
+     img: the picture that fills the screen when it is picked. "art:ghost" uses one of our drawings.
+     more: extra pictures to flick through after the first one (optional). */
   where: {
     title: "It's 7:30 on Sunday morning. Where are you?",
     list: [
-      { text: "On my seat, hearing Pst. Dayo's voice telling me to pray", is: "worship", img: "images/floor.jpg" },
-      { text: "Running from the bus stop",                   is: "runner", img: "art:runner" },
+      { text: "On my seat, hearing Pst. Dayo's voice telling me to pray", is: "worship", img: "images/pray.jpg" },
+      { text: "Running from the bus stop",                   is: "runner", img: "images/late1.jpg", more: ["images/late2.jpg", "images/late3.jpg"] },
       { text: "In the media room since 6",                   is: "ghost", img: "art:ghost" },
-      { text: "At the mirror, adjusting my outfit",          is: "smile", img: "images/couple.jpg" },
+      { text: "At the mirror, adjusting my outfit",          is: "smile", img: "images/outfit.jpg" },
       { text: "Still in the toilet, I have to look good for the Lord", is: "runner", img: "art:door" }
     ]
   },
@@ -86,7 +87,7 @@ window.WRAP = {
       { text: "Whisper \"what did I miss?\"",        is: "runner", img: "images/whisper.jpg" },
       { text: "Switch to camera two",                is: "ghost", img: "images/media.jpg" },
       { text: "Find that person a seat, quickly",    is: "smile", img: "art:smile" },
-      { text: "Scream. Obviously.",                  is: "scream", img: "art:scream" }
+      { text: "Scream. Obviously.",                  is: "scream", img: "images/scream.jpg" }
     ]
   },
   without: {
@@ -116,25 +117,26 @@ window.WRAP = {
 
   moments: {
     title: "The moments we still talk about",
-    note:  "Clips from one service",
+    note:  "",
+    /* pos: which part of the video shows, "0%" is the top and "100%" the bottom.   silent: true means the video has no sound */
     list: [
-      { name: "The most powerful service", clip: "clips/real1.mp4" },
-      { name: "The best line from Pst Modupeola Thompson-Ehima", clip: "clips/real2.mp4" },
-      { name: "The message we kept replaying, by Pst. Thompson Ehima", clip: "clips/real3.mp4" },
-      { name: "The ministration that had everybody shouting", clip: "clips/real4.mp4" },
-      { name: "The service we'll never forget", clip: "clips/real5.mp4" }
+      { name: "The most powerful service", clip: "clips/worship.mp4" },
+      { name: "The best line from Pst Modupeola Thompson-Ehima", clip: "clips/modupeola.mp4" },
+      { name: "The message we kept replaying, by Pst. Thompson Ehima", clip: "clips/thompson.mp4", pos: "52%" },
+      { name: "The ministration that had everybody shouting", clip: "clips/rejoice.mp4" },
+      { name: "The service we'll never forget", clip: "clips/foreverone.mp4", pos: "100%", silent: true }
     ]
   },
 
   sayings: {
     title: "Top 5 sayings you can't unhear",
     note:  "Two still to collect",
-    list: [   // leave "" for a saying that is still being collected
-      "KalabradeZ",
-      "Arghhhhhhhhhhhhhh",
-      "Mika Suka - who stole my bow tie",
-      "",
-      ""
+    list: [   // leave text "" for a saying that is still being collected.  img: beside the saying.  full: fills the screen when it is picked
+      { text: "KalabradeZ", img: "images/kalabradez.jpg" },
+      { text: "Arghhhhhhhhhhhhhh", img: "images/argh.jpg" },
+      { text: "Mika Suka - who stole my bow tie", img: "images/mika.jpg", full: "images/bowtie.jpg" },
+      { text: "" },
+      { text: "" }
     ],
     empty: ["Yours, from the WhatsApp poll", "Yours, from the IG poll"],
     mine:  "Your favourite"
@@ -145,12 +147,12 @@ window.WRAP = {
     note:  "Some pictures are stand-ins",
     ask:   "Yours is sealed. Tap any others you'd go back to.",
     list: [
-      { img: "images/floor.jpg", name: "January Fasting",              line: "We were hungry, but God fed us." },
-      { img: "images/hall.jpg", name: "MSI Meetings",                 line: "\"Just a short meeting,\" they said." },
-      { img: "images/preach.jpg", name: "Apostolic Prophetic Conclave", card: "Apostolic Conclave", line: "Notebooks full. Phones on 2%." },
-      { img: "images/raise.jpg", name: "SMFLX Campmeeting",            line: "Slept little. Prayed plenty." },
-      { img: "images/four.jpg", name: "Family ForeverOne",            line: "Came as members, took photos like cousins." },
-      { img: "images/worshipway.jpg", name: "Worship Way",                  line: "Nobody needed their voice on Monday anyway." }
+      { img: "images/january.jpg", name: "January Fasting",              line: "We were hungry, but God fed us." },
+      { img: "images/msi26.jpg", name: "MSI Meetings",                 line: "\"Just a short meeting,\" they said." },
+      { img: "images/notebook.jpg", name: "Apostolic Prophetic Conclave", card: "Apostolic Conclave", line: "Notebooks full. Phones on 2%." },
+      { img: "images/smflx.jpg", name: "SMFLX Campmeeting",            line: "Slept little. Prayed plenty." },
+      { img: "images/foreverone.jpg", name: "Family ForeverOne",            line: "Came as members, took photos like cousins." },
+      { img: "images/worshipway26.jpg", name: "Worship Way",                  line: "Nobody needed their voice on Monday anyway." }
     ]
   },
 
@@ -162,8 +164,8 @@ window.WRAP = {
     list: [
       { img: "images/lift.jpg", name: "Way Maker", why: "The intro that got everyone standing" },
       { img: "images/point.jpg", name: "Imela", why: "The one we sang again. And again." },
-      { img: "images/braids.jpg", name: "Excess Love", why: "The one that made us cry" },
-      { img: "images/fists.jpg", name: "You Are Great", why: "The one we danced to" },
+      { img: "images/weep.jpg", name: "Excess Love", why: "The one that made us cry" },
+      { img: "images/dance.jpg", name: "You Are Great", why: "The one we danced to" },
       { img: "images/red.jpg", name: "Onise Iyanu", why: "The one still stuck in your head" }
     ]
   },
@@ -176,7 +178,7 @@ window.WRAP = {
       { img: "images/media.jpg", name: "Media",              line: "0 missed Sundays, 1000+ photos" },
       { img: "images/point.jpg", name: "Worship",            line: "Carried us every Sunday" },
       { img: "images/raise.jpg", name: "Prayer Leaders",     line: "Stirred us up to fellowship with God" },
-      { img: "images/three.jpg", name: "Lively Tribe",       line: "Real MVPs" },
+      { img: "images/lively26.jpg", name: "Lively Tribe",       line: "Real MVPs" },
       { img: "images/bass.jpg", name: "Sound & Production", line: "Made it sound like heaven" }
     ]
   },
@@ -199,7 +201,7 @@ window.WRAP = {
 
   closer: {
     big:  "You made this year feel like home.",
-    wall: ["images/six.jpg", "images/lift.jpg", "images/couple.jpg", "images/raise.jpg", "images/twins.jpg", "images/worshipway.jpg", "images/gele.jpg", "images/tears.jpg", "images/pair.jpg", "images/wide.jpg", "images/three.jpg", "images/fists.jpg"],
+    wall: ["images/suits.jpg", "images/six.jpg", "images/friends.jpg", "images/lift.jpg", "images/couple.jpg", "images/lively26.jpg", "images/yellow.jpg", "images/twins.jpg", "images/gele.jpg", "images/smflx.jpg", "images/denim.jpg", "images/pair.jpg", "images/three.jpg", "images/fists.jpg", "images/raise.jpg"],
     line: "Thank you, Tribe. See you in 2027."
   },
 

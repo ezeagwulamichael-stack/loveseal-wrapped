@@ -110,10 +110,10 @@ h2,.big{font:900 calc(var(--u)*8)/1.02 Figtree,sans-serif;letter-spacing:-.045em
 
 /* the picture that fills the screen after an answer */
 #shot{position:absolute;inset:0;z-index:12;background:var(--ink);color:#fff;overflow:hidden;animation:wipe .35s cubic-bezier(.7,0,.2,1);cursor:pointer;--u:min(1cqw,.51cqh)}
-#shot>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:push 2.2s cubic-bezier(.1,.7,.3,1) both}@keyframes push{from{transform:scale(1.2)}to{transform:scale(1.02)}}
+#shot>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:push 2.2s cubic-bezier(.1,.7,.3,1) both}#shot>img+img{animation:push 2.2s var(--d) cubic-bezier(.1,.7,.3,1) both,nextpic 1ms var(--d) both}@keyframes nextpic{from{visibility:hidden}to{visibility:visible}}@keyframes push{from{transform:scale(1.2)}to{transform:scale(1.02)}}
 #shot::after{content:"";position:absolute;inset:0;background:linear-gradient(#0F062000 45%,#0F0620e6 88%)}
 #shot>div{position:absolute;z-index:1;left:calc(var(--u)*8);right:calc(var(--u)*8);bottom:calc(var(--u)*12)}
-#shot p{font:900 calc(var(--u)*11)/1 Figtree,sans-serif;letter-spacing:-.045em;color:#F4FF52;text-wrap:balance}
+#shot p{font:900 calc(var(--u)*11)/1 Figtree,sans-serif;letter-spacing:-.045em;color:#F4FF52;text-wrap:balance;overflow-wrap:anywhere}
 #shot span{display:block;width:calc(var(--u)*24);margin:0 0 calc(var(--u)*4) calc(var(--u)*-3);animation:stamp .4s .3s cubic-bezier(.3,1.8,.5,1) both}#shot span img{width:100%}
 @keyframes stamp{from{transform:scale(2.6) rotate(-40deg);opacity:0}to{transform:rotate(12deg)}}
 #shot.drawn{background:#F4FF52}#shot.drawn::after{display:none}#shot.drawn>img{height:auto;aspect-ratio:1;object-fit:contain;top:0}#shot.drawn>div{bottom:auto;top:calc(100cqw - var(--u)*13)}#shot.drawn p{color:var(--ink);font-size:calc(var(--u)*15);line-height:.94}
@@ -162,7 +162,7 @@ h2,.big{font:900 calc(var(--u)*8)/1.02 Figtree,sans-serif;letter-spacing:-.045em
 #sayings .main{justify-content:flex-start;gap:calc(var(--u)*10);padding-top:calc(var(--u)*5)}
 #sayings h2{max-width:78%;font-size:calc(var(--u)*10)}
 #sayings .rank{gap:calc(var(--u)*6)}
-#sayings .rank li>div{display:grid;align-items:center;gap:calc(var(--u)*3);grid-template-columns:calc(var(--u)*9) auto;justify-content:start}
+#sayings .rank li>div{display:grid;align-items:center;gap:calc(var(--u)*3);grid-template-columns:calc(var(--u)*9) auto;justify-content:start}#sayings li>div:has(.av){grid-template-columns:calc(var(--u)*9) calc(var(--u)*17) auto}#sayings .scream .av+q{font-size:calc(var(--u)*4.7);padding-left:calc(var(--u)*3.4);padding-right:calc(var(--u)*3.4)}#sayings q{overflow-wrap:anywhere}#sayings .av{width:100%;aspect-ratio:1;object-fit:cover;object-position:50% 22%;border-radius:50%}
 #sayings q,#sayings .empty{quotes:none;display:block;position:relative;background:#fff;border-radius:calc(var(--u)*5);padding:calc(var(--u)*3) calc(var(--u)*4.6);font:900 calc(var(--u)*6.7)/1.05 Figtree,sans-serif;letter-spacing:-.035em;transition:background .2s,color .2s,transform .3s cubic-bezier(.3,2,.5,1)}
 #sayings q::before{content:"";position:absolute;left:calc(var(--u)*-2);bottom:0;border:calc(var(--u)*2.6) solid transparent;border-bottom-color:inherit;border-right-width:0}
 #sayings q{border-color:#fff}
