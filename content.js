@@ -7,8 +7,9 @@
    clip:  a short video, e.g. "clips/service.mp4" (put the file in a
           folder called clips next to index.html). "" means no clip yet.
    img:   a picture, e.g. "images/media.jpg". Square works best.
-   ask:   the question members answer on that slide. Their answers fill
-          in their personal card at the end.
+   ask:   the question or prompt shown on that slide.
+   The story runs in two parts: seven quick questions first, then twelve
+   screens that use the answers, ending on the member's own card.
    Easiest swap: replace a file in images/ or clips/ with the real one
    and keep the same file name. Nothing here needs to change.
 ------------------------------------------------------------------- */
@@ -32,59 +33,78 @@ window.WRAP = {
     hello: "Dear LoveSeal Tribe,",
     line:  "Your 2026 Wrapped is here.",
     hint:  "Tap the seal to open",
-    ask:   "First, who is this for?"
+    ask:   "First things first. What do we call you?",
+    skip:  "Skip the questions, show me Tolu's"
+  },
+
+  /* the made-up member behind the "skip the questions" link: option numbers count from 0 */
+  sample: { name: "Tolu", services: 44, where: 1, word: 3, without: 3, saying: 2, relive: 3 },
+
+  sundays: {
+    title:  "How many Sundays did you make it?",
+    button: "Lock it in"
+  },
+
+  cover: {
+    dear: "Dear",
+    line: "your LoveSeal Wrapped is here.",
+    hint: "Swipe to open it",
+    img:  "images/four.jpg"
   },
 
   numbers: {
     title: "We didn't just go to church. We lived it.",
     note:  "Sample numbers",
-    ask:   "And you? How many Sundays did you make it?",   // the slider stops at the first number below
+    img:   "images/hall.jpg",
     list: [
-      { n: 52,  label: "Sunday services", img: "images/services.jpg" },
-      { n: 50,  label: "Midweek services", img: "images/midweek.jpg" },
-      { n: 12,  label: "MSI Meetings", img: "images/msi.jpg" },
-      { n: 340, label: "First-timers", img: "images/first.jpg" },
-      { n: 86,  label: "Brethren in MarketPlace", img: "images/market.jpg" },
-      { n: 1,   label: "Apostolic Prophetic Conclave", img: "images/conclave.jpg" }
+      { n: 52,  label: "Sunday services" },
+      { n: 50,  label: "Midweek services" },
+      { n: 12,  label: "MSI Meetings" },
+      { n: 340, label: "First-timers" },
+      { n: 86,  label: "Brethren in MarketPlace" },
+      { n: 1,   label: "Apostolic Prophetic Conclave" }
     ]
   },
 
   /* The tap-to-answer slides. Add, remove or reword any option.
-     is: which persona that answer points to (the "face" words below). */
+     is:  which persona that answer points to (the "face" words below).
+     img: the picture that fills the screen when it is picked. "art:runner" uses one of our drawings. */
   where: {
     title: "It's 7:30 on Sunday morning. Where are you?",
     list: [
-      { text: "On my seat, hearing Pst. Dayo's voice telling me to pray", is: "worship" },
-      { text: "Running from the bus stop",                   is: "runner" },
-      { text: "In the media room since 6",                   is: "ghost" },
-      { text: "At the mirror, adjusting my outfit",          is: "smile" },
-      { text: "Still in the toilet, I have to look good for the Lord", is: "scream" }
+      { text: "On my seat, hearing Pst. Dayo's voice telling me to pray", is: "worship", img: "images/floor.jpg" },
+      { text: "Running from the bus stop",                   is: "runner", img: "art:runner" },
+      { text: "In the media room since 6",                   is: "ghost", img: "art:ghost" },
+      { text: "At the mirror, adjusting my outfit",          is: "smile", img: "images/couple.jpg" },
+      { text: "Still in the toilet, I have to look good for the Lord", is: "runner", img: "art:door" }
     ]
   },
   word: {
     title: "The word gets intense. What do you do?",
     list: [
-      { text: "Lift both hands and stay there",      is: "worship" },
-      { text: "Whisper \"what did I miss?\"",        is: "runner" },
-      { text: "Switch to camera two",                is: "ghost" },
-      { text: "Find that person a seat, quickly",    is: "smile" },
-      { text: "Scream. Obviously.",                  is: "scream" }
+      { text: "Lift both hands and stay there",      is: "worship", img: "images/wide.jpg" },
+      { text: "Whisper \"what did I miss?\"",        is: "runner", img: "images/whisper.jpg" },
+      { text: "Switch to camera two",                is: "ghost", img: "images/media.jpg" },
+      { text: "Find that person a seat, quickly",    is: "smile", img: "art:smile" },
+      { text: "Scream. Obviously.",                  is: "scream", img: "art:scream" }
     ]
   },
   without: {
     title: "What can't you do Thanksgiving Sunday without?",
     list: [
-      { text: "Gele and make-up on fleek" },
-      { text: "Davidic Dance..." },
-      { text: "Hot crying tearful Worship" },
-      { text: "Thanksgiving Pictures" }
+      { text: "Gele and make-\u2060up on fleek",  is: "smile",   img: "images/gele.jpg" },
+      { text: "Davidic Dance...",           is: "scream",  img: "images/fists.jpg" },
+      { text: "Hot crying tearful Worship", is: "worship", img: "images/tears.jpg" },
+      { text: "Thanksgiving Pictures",      is: "ghost",   img: "images/twins.jpg" }
     ]
   },
 
-  personas: {
-    title: "Which one are you?",
-    guess: "We think this is you",      // shown once they have answered the two questions before it
-    ask:   "That's me",
+  saying: { title: "Which saying lives in your head?" },    // the options are the sayings further down
+  relive: { title: "Pick the moment you'd relive." },       // the options are the events further down
+
+  personas: {         // worked out from the three questions above
+    mine:   "you are",                   // after their name
+    others: "You definitely know",       // when they tap another face
     list: [
       { face: "worship", name: "The Front Row Worshipper", line: "Eyes closed, hand up, from first song to last." },
       { face: "runner",  name: "The 7:29am Runner",        line: "Service starts 7:30. You enter during opening prayer." },
@@ -96,14 +116,13 @@ window.WRAP = {
 
   moments: {
     title: "The moments we still talk about",
-    note:  "Placeholder clips",
-    ask:   "Or tell us your own moment",
-    list: [   // detail: the date, the quote or the message title
-      { name: "The most powerful service",                          detail: "Sunday 12 April", clip: "clips/service.mp4" },
-      { name: "The best line from Pst Modupeola Thompson-Ehima",    detail: "Quote goes here", clip: "clips/line.mp4" },
-      { name: "The message we kept replaying, by Pst. Thompson Ehima", detail: "Message title goes here", clip: "clips/message.mp4" },
-      { name: "The ministration that had everybody shouting",       detail: "Sunday 16 August", clip: "clips/shout.mp4" },
-      { name: "The service we'll never forget",                     detail: "Sunday 25 October", clip: "clips/forget.mp4" }
+    note:  "Clips from one service",
+    list: [
+      { name: "The most powerful service", clip: "clips/real1.mp4" },
+      { name: "The best line from Pst Modupeola Thompson-Ehima", clip: "clips/real2.mp4" },
+      { name: "The message we kept replaying, by Pst. Thompson Ehima", clip: "clips/real3.mp4" },
+      { name: "The ministration that had everybody shouting", clip: "clips/real4.mp4" },
+      { name: "The service we'll never forget", clip: "clips/real5.mp4" }
     ]
   },
 
@@ -117,21 +136,21 @@ window.WRAP = {
       "",
       ""
     ],
-    empty: "Still open. Could be yours.",
-    ask:   "What phrase did you hear the most?"
+    empty: ["Yours, from the WhatsApp poll", "Yours, from the IG poll"],
+    mine:  "Your favourite"
   },
 
   calendar: {           // card: a shorter name for the card, only needed when the full one is too long to fit
     title: "The year, lovingly recapped",
-    note:  "Sample pictures",
-    ask:   "Tap the ones you'd relive, best one first",
+    note:  "Some pictures are stand-ins",
+    ask:   "Yours is sealed. Tap any others you'd go back to.",
     list: [
-      { img: "images/fasting.jpg", name: "January Fasting",              line: "We were hungry, but God fed us." },
-      { img: "images/msi.jpg", name: "MSI Meetings",                 line: "\"Just a short meeting,\" they said." },
-      { img: "images/conclave.jpg", name: "Apostolic Prophetic Conclave", card: "Apostolic Conclave", line: "Notebooks full. Phones on 2%." },
-      { img: "images/camp.jpg", name: "SMFLX Campmeeting",            line: "Slept little. Prayed plenty." },
-      { img: "images/family.jpg", name: "Family ForeverOne",            line: "Came as members, took photos like cousins." },
-      { img: "images/way.jpg", name: "Worship Way",                  line: "Nobody needed their voice on Monday anyway." }
+      { img: "images/floor.jpg", name: "January Fasting",              line: "We were hungry, but God fed us." },
+      { img: "images/hall.jpg", name: "MSI Meetings",                 line: "\"Just a short meeting,\" they said." },
+      { img: "images/preach.jpg", name: "Apostolic Prophetic Conclave", card: "Apostolic Conclave", line: "Notebooks full. Phones on 2%." },
+      { img: "images/raise.jpg", name: "SMFLX Campmeeting",            line: "Slept little. Prayed plenty." },
+      { img: "images/four.jpg", name: "Family ForeverOne",            line: "Came as members, took photos like cousins." },
+      { img: "images/worshipway.jpg", name: "Worship Way",                  line: "Nobody needed their voice on Monday anyway." }
     ]
   },
 
@@ -141,46 +160,46 @@ window.WRAP = {
     ask:   "Tap your favourites, best one first",
     own:   "Add another song",
     list: [
-      { img: "images/song1.jpg", name: "Way Maker",     by: "Sinach" },
-      { img: "images/song2.jpg", name: "Imela",         by: "Nathaniel Bassey" },
-      { img: "images/song3.jpg", name: "Excess Love",   by: "Mercy Chinwo" },
-      { img: "images/song4.jpg", name: "You Are Great", by: "Steve Crown" },
-      { img: "images/song5.jpg", name: "Onise Iyanu",   by: "Nathaniel Bassey" }
+      { img: "images/lift.jpg", name: "Way Maker", why: "The intro that got everyone standing" },
+      { img: "images/point.jpg", name: "Imela", why: "The one we sang again. And again." },
+      { img: "images/braids.jpg", name: "Excess Love", why: "The one that made us cry" },
+      { img: "images/fists.jpg", name: "You Are Great", why: "The one we danced to" },
+      { img: "images/red.jpg", name: "Onise Iyanu", why: "The one still stuck in your head" }
     ]
   },
 
   teams: {
-    title: "The teams behind it",
-    note:  "Placeholder pictures",
-    ask:   "Pick a team, then send some love",
+    title: "Thank you.",
+    note:  "Some pictures are stand-ins",
+    ask:   "The teams behind it",
     list: [
       { img: "images/media.jpg", name: "Media",              line: "0 missed Sundays, 1000+ photos" },
-      { img: "images/worship.jpg", name: "Worship",            line: "Carried us every Sunday" },
-      { img: "images/prayer.jpg", name: "Prayer Leaders",     line: "Stirred us up to fellowship with God" },
-      { img: "images/lively.jpg", name: "Lively Tribe",       line: "Real MVPs" },
-      { img: "images/sound.jpg", name: "Sound & Production", line: "Made it sound like heaven" }
+      { img: "images/point.jpg", name: "Worship",            line: "Carried us every Sunday" },
+      { img: "images/raise.jpg", name: "Prayer Leaders",     line: "Stirred us up to fellowship with God" },
+      { img: "images/three.jpg", name: "Lively Tribe",       line: "Real MVPs" },
+      { img: "images/bass.jpg", name: "Sound & Production", line: "Made it sound like heaven" }
     ]
   },
 
   bloopers: {
-    title: "And then there was...",
+    title: "The bloopers. We still love you.",
     mic:    "The mic that didn't work",
     lights: "The lights that went out",
     rug:    "The rugs that were torn",
-    end:    "Church still held. God still moved.",
-    ask:    "What's the funniest thing that happened in church this year?"
+    off:    "Do not press this switch",
+    on:     "NEPA has brought light",
+    end:    "Church still held. God still moved."
   },
 
-  yours: {
-    title: "Now make it yours",
-    line:  "Tap any white word to change it.",
-    button: "Show me my card"
+  card: {
+    title: "this one is yours.",         // after their name
+    photo: "Add your photo",
+    line:  "Press and hold the card to save it (right-click on a computer), then post it to your story."
   },
 
   closer: {
     big:  "You made this year feel like home.",
-    note: "Placeholder picture",
-    img:  "images/tribe.jpg",
+    wall: ["images/six.jpg", "images/lift.jpg", "images/couple.jpg", "images/raise.jpg", "images/twins.jpg", "images/worshipway.jpg", "images/gele.jpg", "images/tears.jpg", "images/pair.jpg", "images/wide.jpg", "images/three.jpg", "images/fists.jpg"],
     line: "Thank you, Tribe. See you in 2027."
   },
 

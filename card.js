@@ -8,7 +8,11 @@ const LOOKS = [
   { name: 'Mint glow',    bg: '#04271B', band: '#C2FFDF', pop: '#12A562', head: '#3FE08A', text: '#DDFFEE', tint: ['#021A11', '#12A562', '#DDFFEE'] },
   { name: 'Royal lemon',  bg: '#F4FF52', band: '#3B2BFF', pop: '#F4FF52', head: '#3B2BFF', text: '#120718', tint: ['#0B0640', '#3B2BFF', '#FBFFC4'] }
 ];
-const load = src => new Promise(ok => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => ok(null); i.src = src; });
+const load = async src => {
+  if (!/^(data|blob):/.test(src)) try { const q = await fetch(src); if (q.ok) src = URL.createObjectURL(await q.blob()); } catch {}   // keeps the canvas readable wherever the page is hosted
+  return show(src);
+};
+const show = src => new Promise(ok => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => ok(null); i.src = src; });
 const rgb = s => [1, 3, 5].map(i => parseInt(s.slice(i, i + 2), 16));
 
 /* the picture, cropped square and recoloured from dark to light in the card's own colours */
