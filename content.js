@@ -32,7 +32,7 @@ window.WRAP = {
   opener: {
     hello: "Dear LoveSeal Tribe,",
     line:  "Your 2026 Wrapped is here.",
-    hint:  "Tap the seal to open",
+    hint:  "Tap the logo to open",
     ask:   "First things first. What do we call you?",
     skip:  "Skip the questions, show me Tolu's"
   },
@@ -49,7 +49,7 @@ window.WRAP = {
     dear: "Dear",
     line: "your LoveSeal Wrapped is here.",
     hint: "Swipe to open it",
-    img:  "images/four.jpg"
+    img:  "images/cover.jpg"
   },
 
   numbers: {
@@ -106,25 +106,26 @@ window.WRAP = {
   personas: {         // worked out from the three questions above
     mine:   "you are",                   // after their name
     others: "You definitely know",       // when they tap another face
+    /* img: the photo on this screen.  face: the drawing used on the member's card until they add their own photo */
     list: [
-      { face: "worship", name: "The Front Row Worshipper", line: "Eyes closed, hand up, from first song to last." },
-      { face: "runner",  name: "The 7:29am Runner",        line: "Service starts 7:30. You enter during opening prayer." },
-      { face: "ghost",   name: "The Media Room Ghost",     line: "Nobody sees you, but you run everything." },
-      { face: "smile",   name: "The Protocol Pro",         line: "Always smiling, always ushering." },
-      { face: "scream",  name: "The Screamer",             line: "The word gets intense. So do you." }
+      { face: "worship", img: "images/p-worship.jpg", name: "The Front Row Worshipper", line: "Eyes closed, hand up, from first song to last." },
+      { face: "runner", img: "images/p-runner.jpg",  name: "The 7:29am Runner",        line: "Service starts 7:30. You enter during opening prayer." },
+      { face: "ghost", img: "images/p-ghost.jpg",   name: "The Media Room Ghost",     line: "Nobody sees you, but you run everything." },
+      { face: "smile", img: "images/p-protocol.jpg",   name: "The Protocol Pro",         line: "Always smiling, always ushering." },
+      { face: "scream", img: "images/p-scream.jpg",  name: "The Screamer",             line: "The word gets intense. So do you." }
     ]
   },
 
   moments: {
     title: "The moments we still talk about",
     note:  "",
-    /* pos: which part of the video shows, "0%" is the top and "100%" the bottom.   silent: true means the video has no sound */
+    /* still: the picture shown while the video loads.   pos: which part of the video shows, "0%" is the top and "100%" the bottom.   silent: true means the video has no sound */
     list: [
-      { name: "The most powerful service", clip: "clips/worship.mp4" },
-      { name: "The best line from Pst Modupeola Thompson-Ehima", clip: "clips/modupeola.mp4" },
-      { name: "The message we kept replaying, by Pst. Thompson Ehima", clip: "clips/thompson.mp4", pos: "52%" },
-      { name: "The ministration that had everybody shouting", clip: "clips/rejoice.mp4" },
-      { name: "The service we'll never forget", clip: "clips/foreverone.mp4", pos: "100%", silent: true }
+      { name: "The most powerful service", clip: "clips/worship-s.mp4", still: "images/still-worship.jpg" },
+      { name: "The best line from Pst Modupeola Thompson-Ehima", clip: "clips/bestline-s.mp4", still: "images/still-bestline.jpg", pos: "10%" },
+      { name: "The message we kept replaying, by Pst. Thompson Ehima", clip: "clips/thompson-s.mp4", still: "images/still-thompson.jpg", pos: "52%" },
+      { name: "The ministration that had everybody shouting", clip: "clips/rejoice-s.mp4", still: "images/still-rejoice.jpg" },
+      { name: "The service we'll never forget", clip: "clips/neverforget-s.mp4", still: "images/still-neverforget.jpg", pos: "60%" }
     ]
   },
 
@@ -148,7 +149,7 @@ window.WRAP = {
     ask:   "Yours is sealed. Tap any others you'd go back to.",
     list: [
       { img: "images/january.jpg", name: "January Fasting",              line: "We were hungry, but God fed us." },
-      { img: "images/msi26.jpg", name: "MSI Meetings",                 line: "\"Just a short meeting,\" they said." },
+      { img: "images/mustapha.jpg", name: "MSI Meetings",                 line: "\"Just a short meeting,\" they said." },
       { img: "images/notebook.jpg", name: "Apostolic Prophetic Conclave", card: "Apostolic Conclave", line: "Notebooks full. Phones on 2%." },
       { img: "images/smflx.jpg", name: "SMFLX Campmeeting",            line: "Slept little. Prayed plenty." },
       { img: "images/foreverone.jpg", name: "Family ForeverOne",            line: "Came as members, took photos like cousins." },

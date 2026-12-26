@@ -4,8 +4,8 @@ for (const k in C) document.documentElement.style.setProperty('--' + k, C[k]);
 const esc = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
 const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
 const HEART = '<svg viewBox="0 0 40 36" aria-hidden="true"><path d="M20 33C-6 14 4 2 12 3c5 0 7 4 8 7 1-3 3-7 8-7 8-1 18 11-8 30Z"/></svg>';
-const SEAL = '<img src="images/seal.png" alt="">';
-const pic = s => !s ? 'images/seal.png' : s.startsWith('art:') ? ART.poster(s.slice(4)) : s;
+const SEAL = '<img src="images/logo.png" alt="">';
+const pic = s => !s ? 'images/logo.png' : s.startsWith('art:') ? ART.poster(s.slice(4)) : s;
 
 /* the two questions whose options come from lists further down the content file */
 W.saying.list = W.sayings.list.filter(x => x.text).map(x => ({ text: x.text, img: x.full || x.img }));
@@ -35,7 +35,7 @@ const slides = [
     <div id="env"><svg viewBox="0 0 160 108" aria-hidden="true"><defs>${ART.DEFS}</defs><rect width="160" height="108" rx="5" fill="#C9367A"/><rect x="3" y="3" width="154" height="60" fill="url(#sun)"/></svg>
       <form id="letter"><label class="ask" for="who">${esc(W.opener.ask)}</label><div class="say"><input id="who" placeholder="Your first name" maxlength="16" autocomplete="given-name" enterkeyhint="go"></div><button class="btn">That's me</button></form>
       <svg viewBox="0 0 160 108" aria-hidden="true"><path d="M0 5L74 60Q80 64 86 60L160 5V103a5 5 0 0 1-5 5H5a5 5 0 0 1-5-5Z" fill="#FFB5D2"/><path d="M1 106L70 54Q80 47 90 54L159 106Q157 108 155 108H5Q3 108 1 106Z" fill="#FFD0E2"/></svg><svg id="fsvg" viewBox="0 0 160 108" aria-hidden="true"><path id="flap" d="M0 5a5 5 0 0 1 5-5H155a5 5 0 0 1 5 5L88 62Q80 68 72 62Z" fill="#FF9CC4"/></svg>
-      <button id="seal" aria-label="Break the seal and open">${SEAL}${SEAL}</button></div><p id="hint">${esc(W.opener.hint)}</p><button id="skip">${esc(W.opener.skip)}</button>` },
+      <button id="seal" aria-label="Open your Wrapped">${SEAL}${SEAL}</button></div><p id="hint">${esc(W.opener.hint)}</p><button id="skip">${esc(W.opener.skip)}</button>` },
 
   { id: 'sundays', bg: 'pink', fg: 'night', ask: true, art: 'songs', html: `
     <div class="main"><h2 class="in">${esc(W.sundays.title)}</h2><div id="tally" class="in" style="--i:1"><output for="range"></output><p>of ${max} Sundays<b id="verdict"></b></p></div>
@@ -57,7 +57,7 @@ const slides = [
 
   { id: 'persona', bg: 'mint', fg: 'night', html: `
     <div class="main"><p class="ask" id="ptitle"></p><h2 id="pname"></h2><div id="hero" class="in" style="--i:1"><img alt=""><span id="stamp">${SEAL}</span></div><p id="pline"></p>
-    <div id="faces">${W.personas.list.map((x, i) => `<button data-p="${i}" aria-label="${esc(x.name)}"><img src="${ART.poster(x.face)}" alt=""></button>`).join('')}</div></div>${foot('')}` },
+    <div id="faces">${W.personas.list.map((x, i) => `<button data-p="${i}" aria-label="${esc(x.name)}"><img src="${esc(pic(x.img || 'art:' + x.face))}" alt=""></button>`).join('')}</div></div>${foot('')}` },
 
   { id: 'moments', bg: 'night', fg: 'white', html: `
     <div class="main"><h2 class="in">${esc(W.moments.title)}</h2><div id="reel" class="in" style="--i:1"></div>
@@ -128,16 +128,18 @@ const countUp = el => {
 };
 const SPEAKER = on => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l6 5V4L7 9Z" fill="currentColor"/><path d="${on ? 'M16.500 8.500q3.500 3.500 0 7M19 5.500q6 6.500 0 13' : 'M17 9.500l5 5M22 9.500l-5 5'}" fill="none" stroke="currentColor" stroke-width="2.400" stroke-linecap="round"/></svg>`;
 /* fetch a clip before it is needed, so it starts straight away */
-let warm = null; const warmUp = i => { const m = W.moments.list[i]; if (!m?.clip) return; warm = document.createElement('video'); warm.muted = true; warm.preload = 'auto'; warm.src = m.clip; };
+/* drop a video's download, so it does not slow down the one being watched */
+const halt = v => { if (v) { v.onended = null; v.pause(); v.removeAttribute('src'); v.load(); } };
+let warm = null; const warmUp = i => { const m = W.moments.list[i]; halt(warm); warm = null; if (!m?.clip) return; warm = document.createElement('video'); warm.muted = true; warm.preload = 'auto'; warm.src = m.clip; };
 const showMoment = i => {
-  mom = i; const m = W.moments.list[i], r = $('#reel');
-  r.innerHTML = (m.clip ? `<video src="${esc(m.clip)}" autoplay playsinline></video>` : '') + (m.silent ? '' : `<button id="sound">${SPEAKER(loud)}<span>${loud ? 'Sound on' : 'Tap for sound'}</span></button>`);
+  mom = i; const m = W.moments.list[i], r = $('#reel'); halt(r.querySelector('video')); if (warm && !warm.src.endsWith(m.clip)) { halt(warm); warm = null; }
+  r.innerHTML = (m.clip ? `<video src="${esc(m.clip)}"${m.still ? ` poster="${esc(m.still)}"` : ''} autoplay playsinline></video>` : '') + (m.silent ? '' : `<button id="sound">${SPEAKER(loud)}<span>${loud ? 'Sound on' : 'Tap for sound'}</span></button>`);
   const v = r.querySelector('video'); if (v && m.pos) v.style.objectPosition = `50% ${m.pos}`;
   if (v) { v.muted = !loud; v.play().catch(() => { v.muted = true; v.play().catch(() => {}); }); v.onended = () => { if (here('moments')) showMoment((mom + 1) % W.moments.list.length); }; }
   if (!m.silent) $('#sound').onclick = () => { loud = !loud; chose = true; if (v) { v.muted = !loud; v.play().catch(() => {}); } $('#sound').innerHTML = SPEAKER(loud) + `<span>${loud ? 'Sound on' : 'Tap for sound'}</span>`; };
-  press('[data-m]', k => k === i); setTimeout(() => { if (here('moments') && mom === i) warmUp((i + 1) % W.moments.list.length); }, 1500);
+  press('[data-m]', k => k === i); setTimeout(() => { if (here('moments') && mom === i && v?.readyState === 4) warmUp((i + 1) % W.moments.list.length); }, 6000);
 };
-const showPersona = i => { who = i; const x = W.personas.list[i], mine = i === persona(); $('#hero>img').src = ART.poster(x.face); $('#ptitle').textContent = mine ? `${name()}, ${W.personas.mine}` : W.personas.others; $('#pname').textContent = x.name; $('#pline').textContent = x.line; $('#persona').classList.toggle('mine', mine); press('[data-p]', k => k === i); pop($('#hero')); };
+const showPersona = i => { who = i; const x = W.personas.list[i], mine = i === persona(); $('#hero>img').src = pic(x.img || 'art:' + x.face); $('#ptitle').textContent = mine ? `${name()}, ${W.personas.mine}` : W.personas.others; $('#pname').textContent = x.name; $('#pline').textContent = x.line; $('#persona').classList.toggle('mine', mine); press('[data-p]', k => k === i); pop($('#hero')); };
 const verdict = n => { const p = n / max; return p === 1 ? 'Every single one. Are you the building?' : p > .85 ? 'Your seat knows you by name.' : p > .6 ? 'Consistent! The ushers save you a smile.' : p > .3 ? 'We saw you. We want to see more of you.' : 'Every Sunday counted. Come back soon.'; };
 const song = n => W.songs.list.find(s => s.name === n);
 
@@ -162,7 +164,7 @@ function paint() {
 let cur = -1, busy = false;
 const go = i => {
   if (i < 0 || i >= slides.length || i === cur) return;
-  document.activeElement?.blur?.(); $('#reel').innerHTML = '';
+  document.activeElement?.blur?.(); halt($('#reel video')); $('#reel').innerHTML = ''; if (warm && i > slides.findIndex(s => s.id === 'moments')) { halt(warm); warm = null; }
   els.forEach((e, k) => { e.classList.toggle('back', i < cur); e.classList.toggle('was', k === cur); e.classList.toggle('on', k === i); e.inert = k !== i; });
   cur = i; const id = slides[i].id, story = i >= FIRST, from = story ? FIRST : 0, to = story ? slides.length : FIRST;
   $('#bars').innerHTML = slides.slice(from, to).map((_, k) => `<i><b style="transform:scaleX(${from + k <= i ? 1 : 0})"></b></i>`).join('');
@@ -171,7 +173,7 @@ const go = i => {
   if (id === 'hello') els[0].classList.remove('open'); $('#letter').inert = true;
   if (id === 'numbers') countUp(els[i]);
   if (id === 'persona') showPersona(persona());
-  if (i === FIRST) warmUp(0);
+  if (i === FIRST) { warmUp(0); W.moments.list.forEach(m => { if (m.still) new Image().src = m.still; }); }
   if (id === 'moments') showMoment(0);
   if (id === 'card') makeCard();
   scenes(); try { history.replaceState(null, '', '#' + id); } catch {}

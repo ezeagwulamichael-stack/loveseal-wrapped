@@ -8,9 +8,9 @@
 <meta name="description" content="Your LoveSeal 2026 Wrapped is here. Open it, answer a few questions and save your card.">
 <meta property="og:title" content="LoveSeal 2026 Wrapped">
 <meta property="og:description" content="Open it, answer a few questions and save your card.">
-<meta property="og:image" content="https://ezeagwulamichael-stack.github.io/loveseal-wrapped/images/seal.png">
+<meta property="og:image" content="https://loveseal-wrapped.vercel.app/images/logo.png">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="icon" href="images/seal.png">
+<link rel="icon" href="images/logo.png">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;700;800;900&display=swap">
 <style>
@@ -104,9 +104,9 @@ h2,.big{font:900 calc(var(--u)*8)/1.02 Figtree,sans-serif;letter-spacing:-.045em
 #sundays .stack{margin-top:auto;padding-bottom:calc(var(--u)*4);gap:calc(var(--u)*8)}
 #range{width:100%;height:56px;margin:0;-webkit-appearance:none;appearance:none;background:none;touch-action:none;cursor:grab}
 #range::-webkit-slider-runnable-track{height:14px;border-radius:7px;background:linear-gradient(90deg,#3A0A72,#E0112B var(--p,0%),#12071833 var(--p,0%))}
-#range::-webkit-slider-thumb{-webkit-appearance:none;width:56px;height:56px;margin-top:-21px;background:url(images/seal.png) center/contain no-repeat;border:0}
+#range::-webkit-slider-thumb{-webkit-appearance:none;width:56px;height:56px;margin-top:-21px;background:url(images/logo.png) center/contain no-repeat;border:0}
 #range::-moz-range-track{height:14px;border-radius:7px;background:linear-gradient(90deg,#3A0A72,#E0112B var(--p,0%),#12071833 var(--p,0%))}
-#range::-moz-range-thumb{width:56px;height:56px;background:url(images/seal.png) center/contain no-repeat;border:0}
+#range::-moz-range-thumb{width:56px;height:56px;background:url(images/logo.png) center/contain no-repeat;border:0}
 
 /* the picture that fills the screen after an answer */
 #shot{position:absolute;inset:0;z-index:12;background:var(--ink);color:#fff;overflow:hidden;animation:wipe .35s cubic-bezier(.7,0,.2,1);cursor:pointer;--u:min(1cqw,.51cqh)}
@@ -136,7 +136,7 @@ h2,.big{font:900 calc(var(--u)*8)/1.02 Figtree,sans-serif;letter-spacing:-.045em
 /* 3 personas */
 #persona .main{gap:calc(var(--u)*5);align-items:center;text-align:center}
 #hero{position:relative;width:calc(var(--u)*62);aspect-ratio:1}
-#hero img{width:100%}
+#hero img{width:100%}#hero>img{border-radius:calc(var(--u)*6)}#faces button,#faces img{border-radius:calc(var(--u)*3.4)}
 #hero.pop img{animation:snap .4s cubic-bezier(.2,1.4,.4,1)}
 #stamp{position:absolute;right:-9%;bottom:-9%;width:34%;rotate:14deg;scale:0;transition:scale .3s cubic-bezier(.3,2,.5,1);filter:drop-shadow(0 5px 6px #4a000a88)}
 .mine #stamp{scale:1}
