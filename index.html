@@ -114,6 +114,7 @@ h2,.big{font:900 calc(var(--u)*8)/1.02 Figtree,sans-serif;letter-spacing:-.045em
 #shot::after{content:"";position:absolute;inset:0;background:linear-gradient(#0F062000 45%,#0F0620e6 88%)}
 #shot>div{position:absolute;z-index:1;left:calc(var(--u)*8);right:calc(var(--u)*8);bottom:calc(var(--u)*12)}
 #shot p{font:900 calc(var(--u)*11)/1 Figtree,sans-serif;letter-spacing:-.045em;color:#F4FF52;text-wrap:balance;overflow-wrap:anywhere}
+#shot small{display:block;margin-top:calc(var(--u)*3);font-size:11px;font-weight:600;opacity:.85}
 #shot span{display:block;width:calc(var(--u)*24);margin:0 0 calc(var(--u)*4) calc(var(--u)*-3);animation:stamp .4s .3s cubic-bezier(.3,1.8,.5,1) both}#shot span img{width:100%}
 @keyframes stamp{from{transform:scale(2.6) rotate(-40deg);opacity:0}to{transform:rotate(12deg)}}
 #shot.drawn{background:#F4FF52}#shot.drawn::after{display:none}#shot.drawn>img{height:auto;aspect-ratio:1;object-fit:contain;top:0}#shot.drawn>div{bottom:auto;top:calc(100cqw - var(--u)*13)}#shot.drawn p{color:var(--ink);font-size:calc(var(--u)*15);line-height:.94}

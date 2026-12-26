@@ -220,7 +220,7 @@ $$('[data-q]').forEach(b => b.onclick = () => {
   const done = () => { if (!busy) return; busy = false; if (cur === at) go(cur + 1); const s = $('#shot'); s.classList.add('bye'); setTimeout(() => { s.hidden = true; s.classList.remove('bye'); }, 320); };
   setTimeout(() => {
     if (!x.img) return done();
-    const s = $('#shot'), all = [x.img, ...(x.more || [])], t = setTimeout(done, 1700 + (all.length - 1) * 350); s.className = x.img.startsWith('art:') ? 'drawn' : ''; s.innerHTML = `${all.map((p, i) => `<img src="${esc(pic(p))}" alt="" style="--d:${i * .65}s">`).join('')}<div><span>${SEAL}</span><p>${esc(x.text)}</p></div>`; s.hidden = false; s.onclick = () => { clearTimeout(t); done(); };
+    const s = $('#shot'), all = [x.img, ...(x.more || [])], t = setTimeout(done, 1700 + (all.length - 1) * 350); s.className = x.img.startsWith('art:') ? 'drawn' : ''; s.innerHTML = `${all.map((p, i) => `<img src="${esc(pic(p))}" alt="" style="--d:${i * .65}s">`).join('')}<div><span>${SEAL}</span><p>${esc(x.text)}</p>${x.credit ? `<small>${esc(x.credit)}</small>` : ''}</div>`; s.hidden = false; s.onclick = () => { clearTimeout(t); done(); };
   }, x.img ? 380 : 750);
 });
 

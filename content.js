@@ -69,15 +69,16 @@ window.WRAP = {
   /* The tap-to-answer slides. Add, remove or reword any option.
      is:  which persona that answer points to (the "face" words below).
      img: the picture that fills the screen when it is picked. "art:ghost" uses one of our drawings.
-     more: extra pictures to flick through after the first one (optional). */
+     more: extra pictures to flick through after the first one (optional).
+     credit: a small photo credit, for pictures that must carry one (optional). */
   where: {
     title: "It's 7:30 on Sunday morning. Where are you?",
     list: [
       { text: "On my seat, hearing Pst. Dayo's voice telling me to pray", is: "worship", img: "images/pray.jpg" },
       { text: "Running from the bus stop",                   is: "runner", img: "images/late1.jpg", more: ["images/late2.jpg", "images/late3.jpg"] },
-      { text: "In the media room since 6",                   is: "ghost", img: "art:ghost" },
+      { text: "In the media room since 6",                   is: "ghost", img: "images/mediaroom.jpg" },
       { text: "At the mirror, adjusting my outfit",          is: "smile", img: "images/outfit.jpg" },
-      { text: "Still in the toilet, I have to look good for the Lord", is: "runner", img: "art:door" }
+      { text: "Still in the toilet, I have to look good for the Lord", is: "runner", img: "images/toiletdoor.jpg" }
     ]
   },
   word: {
@@ -85,8 +86,8 @@ window.WRAP = {
     list: [
       { text: "Lift both hands and stay there",      is: "worship", img: "images/wide.jpg" },
       { text: "Whisper \"what did I miss?\"",        is: "runner", img: "images/whisper.jpg" },
-      { text: "Switch to camera two",                is: "ghost", img: "images/media.jpg" },
-      { text: "Find that person a seat, quickly",    is: "smile", img: "art:smile" },
+      { text: "Switch to camera two",                is: "ghost", img: "images/camera2.jpg" },
+      { text: "Find that person a seat, quickly",    is: "smile", img: "images/ushers.jpg", credit: "Photo: Anita ginika, CC BY-SA 4.0, cropped" },
       { text: "Scream. Obviously.",                  is: "scream", img: "images/scream.jpg" }
     ]
   },
