@@ -38,10 +38,11 @@ window.WRAP = {
   },
 
   /* the made-up member behind the "skip the questions" link: option numbers count from 0 */
-  sample: { name: "Tolu", services: 44, where: 1, word: 3, without: 3, saying: 2, relive: 3 },
+  sample: { name: "Tolu", services: 44, where: 1, word: 2, without: 3, saying: 2, relive: 3 },
 
   sundays: {
     title:  "How many Sundays did you make it?",
+    start:  "Slide to your number",   // shown until they choose
     button: "Lock it in"
   },
 
@@ -54,14 +55,15 @@ window.WRAP = {
 
   numbers: {
     title: "We didn't just go to church. We lived it.",
-    note:  "Sample numbers",
-    img:   "images/hall.jpg",
+    note:  "",
+    img:   "images/lively26.jpg",
+    /* n: "" hides that line until the real number is typed in, e.g. n: 48 */
     list: [
       { n: 52,  label: "Sunday services" },
-      { n: 50,  label: "Midweek services" },
-      { n: 12,  label: "MSI Meetings" },
-      { n: 340, label: "First-timers" },
-      { n: 86,  label: "Brethren in MarketPlace" },
+      { n: "",  label: "Midweek services" },
+      { n: "",  label: "MSI Meetings" },
+      { n: "",  label: "First-timers" },
+      { n: "",  label: "Brethren in MarketPlace" },
       { n: 1,   label: "Apostolic Prophetic Conclave" }
     ]
   },
@@ -86,16 +88,15 @@ window.WRAP = {
     list: [
       { text: "Lift both hands and stay there",      is: "worship", img: "images/wide.jpg" },
       { text: "Whisper \"what did I miss?\"",        is: "runner", img: "images/whisper.jpg" },
-      { text: "Switch to camera two",                is: "ghost", img: "images/camera2.jpg" },
-      { text: "Find that person a seat, quickly",    is: "smile", img: "images/ushers.jpg", credit: "Photo: Anita ginika, CC BY-SA 4.0, cropped" },
+      { text: "\"That's a line, I need to write that down.\"", is: "smile", img: "images/notebook.jpg" },
       { text: "Scream. Obviously.",                  is: "scream", img: "images/scream.jpg" }
     ]
   },
   without: {
-    title: "What can't you do Thanksgiving Sunday without?",
+    title: "On Thanksgiving Sunday, which one were you?",
     list: [
       { text: "Gele and make-\u2060up on fleek",  is: "smile",   img: "images/gele.jpg" },
-      { text: "Davidic Dance...",           is: "scream",  img: "images/fists.jpg" },
+      { text: "Davidic Dance...",           is: "scream",  img: "images/dance.jpg" },
       { text: "Hot crying tearful Worship", is: "worship", img: "images/tears.jpg" },
       { text: "Thanksgiving Pictures",      is: "ghost",   img: "images/twins.jpg" }
     ]
@@ -131,16 +132,13 @@ window.WRAP = {
   },
 
   sayings: {
-    title: "Top 5 sayings you can't unhear",
-    note:  "Two still to collect",
-    list: [   // leave text "" for a saying that is still being collected.  img: beside the saying.  full: fills the screen when it is picked
+    title: "Sayings you can't unhear",
+    note:  "",
+    list: [   // add a line for each new saying.  img: beside the saying.  full: fills the screen when it is picked
       { text: "KalabradeZ", img: "images/kalabradez.jpg" },
       { text: "Arghhhhhhhhhhhhhh", img: "images/argh.jpg" },
-      { text: "Mika Suka - who stole my bow tie", img: "images/mika.jpg", full: "images/bowtie.jpg" },
-      { text: "" },
-      { text: "" }
+      { text: "Mika Suka - who stole my bow tie", img: "images/mika.jpg", full: "images/bowtie.jpg" }
     ],
-    empty: ["Yours, from the WhatsApp poll", "Yours, from the IG poll"],
     mine:  "Your favourite"
   },
 
@@ -150,8 +148,8 @@ window.WRAP = {
     ask:   "Yours is sealed. Tap any others you'd go back to.",
     list: [
       { img: "images/january.jpg", name: "January Fasting",              line: "We were hungry, but God fed us." },
-      { img: "images/mustapha.jpg", name: "MSI Meetings",                 line: "\"Just a short meeting,\" they said." },
-      { img: "images/notebook.jpg", name: "Apostolic Prophetic Conclave", card: "Apostolic Conclave", line: "Notebooks full. Phones on 2%." },
+      { img: "images/friends.jpg", name: "MSI Meetings",                 line: "\"Just a short meeting,\" they said." },
+      { img: "images/listening.jpg", name: "Apostolic Prophetic Conclave", card: "Apostolic Conclave", line: "Notebooks full. Phones on 2%." },
       { img: "images/smflx.jpg", name: "SMFLX Campmeeting",            line: "Slept little. Prayed plenty." },
       { img: "images/foreverone.jpg", name: "Family ForeverOne",            line: "Came as members, took photos like cousins." },
       { img: "images/worshipway26.jpg", name: "Worship Way",                  line: "Nobody needed their voice on Monday anyway." }
@@ -160,15 +158,15 @@ window.WRAP = {
 
   songs: {
     title: "One intro, and the whole church stands up",
-    note:  "Sample songs",
+    note:  "",
     ask:   "Tap your favourites, best one first",
     own:   "Add another song",
     list: [
-      { img: "images/lift.jpg", name: "Way Maker", why: "The intro that got everyone standing" },
-      { img: "images/point.jpg", name: "Imela", why: "The one we sang again. And again." },
-      { img: "images/weep.jpg", name: "Excess Love", why: "The one that made us cry" },
-      { img: "images/dance.jpg", name: "You Are Great", why: "The one we danced to" },
-      { img: "images/red.jpg", name: "Onise Iyanu", why: "The one still stuck in your head" }
+      { img: "images/lift.jpg", name: "Hagiazo", by: "Dunsin Oyekan" },
+      { img: "images/point.jpg", name: "Mercy Conversations", by: "Cleft" },
+      { img: "images/weep.jpg", name: "Godiya", by: "Kaestrings" },
+      { img: "images/braids.jpg", name: "Breathe", by: "Dunsin Oyekan" },
+      { img: "images/red.jpg", name: "I Choose Life", by: "Cleft" }
     ]
   },
 
@@ -179,20 +177,21 @@ window.WRAP = {
     list: [
       { img: "images/media.jpg", name: "Media",              line: "0 missed Sundays, 1000+ photos" },
       { img: "images/point.jpg", name: "Worship",            line: "Carried us every Sunday" },
-      { img: "images/raise.jpg", name: "Prayer Leaders",     line: "Stirred us up to fellowship with God" },
+      { img: "images/mustapha.jpg", name: "Prayer Leaders",     line: "Stirred us up to fellowship with God" },
       { img: "images/lively26.jpg", name: "Lively Tribe",       line: "Real MVPs" },
-      { img: "images/bass.jpg", name: "Sound & Production", line: "Made it sound like heaven" }
+      { img: "images/mixer.jpg", name: "Sound & Production", line: "Made it sound like heaven" }
     ]
   },
 
   bloopers: {
-    title: "The bloopers. We still love you.",
+    title: "A few things tried us. Church still held.",
     mic:    "The mic that didn't work",
     lights: "The lights that went out",
     rug:    "The rugs that were torn",
     off:    "Do not press this switch",
     on:     "NEPA has brought light",
-    end:    "Church still held. God still moved."
+    end:    "Remember the new generator Daddy spoke about? Let's sow towards it.",
+    give:   ""          // how to give, e.g. the account name and number. "" shows nothing
   },
 
   card: {

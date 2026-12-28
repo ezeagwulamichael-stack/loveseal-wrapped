@@ -12,7 +12,7 @@ W.saying.list = W.sayings.list.filter(x => x.text).map(x => ({ text: x.text, img
 W.relive.list = W.calendar.list.map(x => ({ text: x.name, img: x.img }));
 
 /* ---------- answers: kept on this phone only ---------- */
-const KEY = `loveseal-answers-${W.year}-v2`, max = +W.numbers.list[0].n || 52;
+const KEY = `loveseal-answers-${W.year}-v3`, max = +W.numbers.list[0].n || 52;
 const BLANK = { name: '', services: null, where: '', word: '', without: '', saying: '', events: [], songs: [], love: [], tags: [], look: 0 };
 let A = { ...BLANK }, demo = false;
 try { A = { ...A, ...JSON.parse(localStorage.getItem(KEY)) }; } catch {}
@@ -39,7 +39,7 @@ const slides = [
 
   { id: 'sundays', bg: 'pink', fg: 'night', ask: true, art: 'songs', html: `
     <div class="main"><h2 class="in">${esc(W.sundays.title)}</h2><div id="tally" class="in" style="--i:1"><output for="range"></output><p>of ${max} Sundays<b id="verdict"></b></p></div>
-    <div class="stack in" style="--i:2"><input id="range" type="range" min="1" max="${max}" aria-label="Sundays attended"><button class="btn" id="lock">${esc(W.sundays.button)}</button></div></div>` },
+    <div class="stack in" style="--i:2"><input id="range" type="range" min="0" value="0" max="${max}" aria-label="Sundays attended"><button class="btn" id="lock">${esc(W.sundays.button)}</button></div></div>` },
 
   quiz('where', 'lemon', 'night'),
   quiz('word', 'coral', 'night'),
@@ -53,7 +53,7 @@ const slides = [
 
   { id: 'numbers', bg: 'grape', fg: 'white', art: 'teams', html: `
     <div class="main"><h2 class="in">${esc(W.numbers.title)}</h2><div id="top1" class="in" style="--i:1"><img src="${esc(pic(W.numbers.img))}" alt=""><b data-n="${esc(W.numbers.list[0].n)}">${esc(W.numbers.list[0].n)}</b></div><p id="made" class="ask in" style="--i:2"></p>
-    <ul class="rows">${li(W.numbers.list.slice(1), x => `<span>${esc(x.label)}</span><b data-n="${esc(x.n)}">${esc(x.n)}</b>`)}</ul></div>${foot(W.numbers.note)}` },
+    <ul class="rows">${li(W.numbers.list.slice(1).filter(x => x.n !== '' && x.n != null), x => `<span>${esc(x.label)}</span><b data-n="${esc(x.n)}">${esc(x.n)}</b>`)}</ul></div>${foot(W.numbers.note)}` },
 
   { id: 'persona', bg: 'mint', fg: 'night', html: `
     <div class="main"><p class="ask" id="ptitle"></p><h2 id="pname"></h2><div id="hero" class="in" style="--i:1"><img alt=""><span id="stamp">${SEAL}</span></div><p id="pline"></p>
@@ -64,14 +64,14 @@ const slides = [
     <ul class="rows">${li(W.moments.list, (x, i) => `<button data-m="${i}"><b>${i + 1}</b><span>${esc(x.name)}</span></button>`)}</ul></div>${foot(W.moments.note)}` },
 
   { id: 'sayings', bg: 'mustard', fg: 'night', html: `
-    <div class="main"><h2 class="in">${esc(W.sayings.title)}</h2><ol class="rank">${(() => { let k = 0; return li(W.sayings.list, (x, i) => `<div class="${/h{4}/.test(x.text) ? 'scream' : ''}"${x.text ? ` data-s="${esc(x.text)}"` : ''}><span class="no">${i + 1}</span>${x.text ? `${x.img ? `<img class="av" src="${esc(pic(x.img))}" alt="">` : ''}<q>${esc(x.text)}<small>${SEAL}${esc(W.sayings.mine)}</small></q>` : `<span class="empty">${esc(W.sayings.empty[k++ % W.sayings.empty.length])}</span>`}</div>`); })()}</ol></div>${foot(W.sayings.note)}` },
+    <div class="main"><h2 class="in">${esc(W.sayings.title)}</h2><ol class="rank">${li(W.sayings.list.filter(x => x.text), (x, i) => `<div class="${/h{4}/.test(x.text) ? 'scream' : ''}" data-s="${esc(x.text)}"><span class="no">${i + 1}</span>${x.img ? `<img class="av" src="${esc(pic(x.img))}" alt="">` : ''}<q>${esc(x.text)}<small>${SEAL}${esc(W.sayings.mine)}</small></q></div>`)}</ol></div>${foot(W.sayings.note)}` },
 
   { id: 'calendar', bg: 'lilac', fg: 'night', html: `
     <div class="main"><div><h2 class="in">${esc(W.calendar.title)}</h2><p class="ask in" style="margin-top:8px">${esc(W.calendar.ask)}</p></div><ol class="rank">${li(W.calendar.list, (x, i) => `<button data-e="${i}"><span class="pic"><img src="${esc(pic(x.img))}" alt=""></span><span class="sm"><strong>${esc(x.name)}</strong>${esc(x.line)}</span><span class="tick">${SEAL}<b></b></span></button>`)}</ol></div>${foot(W.calendar.note)}` },
 
   { id: 'songs', bg: 'pink', fg: 'night', html: `
     <div class="main"><div id="deck"><h2 class="in">${esc(W.songs.title)}</h2><p class="ask">${esc(W.songs.ask)}</p><div id="disc"><img alt=""></div></div>
-    <ol class="rank">${li(W.songs.list, (x, i) => `<button data-g="${esc(x.name)}"><span class="no">${i + 1}</span><span class="pic"><img src="${esc(pic(x.img))}" alt=""></span><span class="sm"><strong>${esc(x.name)}</strong>${esc(x.why)}</span><span class="heart">${HEART}<span></span></span></button>`)}</ol></div>${foot(W.songs.note)}` },
+    <ol class="rank">${li(W.songs.list, (x, i) => `<button data-g="${esc(x.name)}"><span class="no">${i + 1}</span><span class="pic"><img src="${esc(pic(x.img))}" alt=""></span><span class="sm"><strong>${esc(x.name)}</strong>${esc(x.by)}</span><span class="heart">${HEART}<span></span></span></button>`)}</ol></div>${foot(W.songs.note)}` },
 
   { id: 'teams', bg: 'night', fg: 'white', html: `
     <div class="hd"><h2 class="in">${esc(W.teams.title)}</h2><p class="ask in" style="--i:1">${esc(W.teams.ask)}</p></div>
@@ -83,7 +83,7 @@ const slides = [
     <div class="row in" style="--i:1">${ART.BLOOP.mic}<p aria-label="${esc(W.bloopers.mic)}">${W.bloopers.mic.split(' ').map((w, i) => `<span class="${i % 2 ? 'cut' : ''}" style="animation-delay:${1 + i * .17}s">${esc(w)}</span>`).join(' ')}</p></div>
     <div class="row in dark" style="--i:3">${ART.BLOOP.lights}<p>${esc(W.bloopers.lights)}</p></div>
     <div class="row in" style="--i:5">${ART.BLOOP.rug}<p>${esc(W.bloopers.rug)}</p></div>
-    <div class="stack in" style="--i:7"><p class="ask">${esc(W.bloopers.end)}</p><button class="btn" id="nepa"></button></div></div>${foot('')}` },
+    <div class="stack in" style="--i:7"><p class="ask">${esc(W.bloopers.end)}</p>${W.bloopers.give ? `<p class="ask">${esc(W.bloopers.give)}</p>` : ''}<button class="btn" id="nepa"></button></div></div>${foot('')}` },
 
   { id: 'card', bg: 'royal', fg: 'white', html: `
     <div class="main"><h2 class="in" id="ctitle"></h2><img id="shotcard" alt="Your card is being made">
@@ -144,7 +144,7 @@ const verdict = n => { const p = n / max; return p === 1 ? 'Every single one. Ar
 const song = n => W.songs.list.find(s => s.name === n);
 
 function paint() {
-  const n = A.services ?? 40, r = $('#range'); $('#tally output').textContent = n; if (+r.value !== n) r.value = n; r.style.setProperty('--p', (n - 1) / (max - 1) * 100 + '%'); $('#verdict').textContent = verdict(n);
+  const n = A.services ?? 0, r = $('#range'); $('#tally output').textContent = n; if (+r.value !== n) r.value = n; r.style.setProperty('--p', n / max * 100 + '%'); $('#verdict').textContent = n ? verdict(n) : W.sundays.start;
   if (document.activeElement !== $('#who')) $('#who').value = demo ? '' : A.name;
   $$('[data-q]').forEach(b => { const q = b.dataset.q, v = W[q].list[b.dataset.o].text; b.setAttribute('aria-pressed', q === 'relive' ? A.events[0] === v : A[q] === v); });
   /* the story */
@@ -211,8 +211,12 @@ $('#next').onclick = next; $('#prev').onclick = prev; $('#seal').onclick = openS
 const leaveDemo = () => { if (!demo) return; demo = false; A = { ...BLANK }; };
 $('#letter').onsubmit = e => { e.preventDefault(); const v = $('#who').value.trim(); if (!v) { $('#who').placeholder = "Don't be shy"; $('#who').focus(); return; } leaveDemo(); set('name', v); go(1); };
 $('#skip').onclick = () => { const s = W.sample, t = q => W[q].list[s[q]]?.text || ''; demo = true; photo = ''; A = { ...BLANK, name: s.name, services: s.services, where: t('where'), word: t('word'), without: t('without'), saying: t('saying'), events: [t('relive')].filter(Boolean) }; paint(); go(FIRST); };
-$('#range').addEventListener('input', e => set('services', +e.target.value));
-$('#lock').onclick = () => { set('services', +$('#range').value); if (A.services === max) hearts($('#tally')); setTimeout(() => { if (here('sundays')) go(cur + 1); }, A.services === max ? 700 : 0); };
+$('#range').addEventListener('input', e => set('services', +e.target.value || null));
+/* the number follows the finger anywhere on the line; some phones only let you drag the logo itself */
+const slide = e => { const r = $('#range'), b = r.getBoundingClientRect(), v = Math.round(Math.min(1, Math.max(0, (e.clientX - b.left - 28) / (b.width - 56))) * max); if (v !== (A.services ?? 0)) set('services', v || null); };
+$('#range').addEventListener('pointerdown', e => { $('#range').setPointerCapture?.(e.pointerId); slide(e); });
+$('#range').addEventListener('pointermove', e => { if (e.buttons) slide(e); });
+$('#lock').onclick = () => { if (!A.services) return next(); if (A.services === max) hearts($('#tally')); setTimeout(() => { if (here('sundays')) go(cur + 1); }, A.services === max ? 700 : 0); };
 /* pick an answer: the seal stamps it, its picture fills the screen, then the story moves on */
 $$('[data-q]').forEach(b => b.onclick = () => {
   if (busy) return; busy = true; const q = b.dataset.q, x = W[q].list[b.dataset.o], at = cur;
