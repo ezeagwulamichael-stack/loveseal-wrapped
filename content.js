@@ -37,11 +37,33 @@ window.WRAP = {
     line:  "Your 2026 Wrapped is here.",
     hint:  "Tap the logo to open",
     ask:   "First things first. What do we call you?",
-    skip:  "Skip the questions, show me Tolu's"
+    skip:  "See a friend's Wrapped"
   },
 
-  /* the made-up member behind the "skip the questions" link: option numbers count from 0 */
-  sample: { name: "Tolu", services: 44, where: 1, word: 2, without: 3, saying: 2, relive: 3, guess: 180, turned: 1, grew: 0, pass: 3, how: 0, tags: ["Temi", "Ayo", "Choir people"] },
+  /* looking up a friend. {name} becomes the name they typed */
+  find: {
+    title: "Whose Wrapped do you want to see?",
+    line:  "Type their first name, the way they'd type it.",
+    ask:   "Your friend's first name",
+    button: "Show me",
+    wait:  "Looking...",
+    none:  "{name} hasn't shared theirs yet.",
+    noneLine: "Give them a nudge, or try another friend.",
+    many:  "We found more than one {name}.",
+    manyLine: "Which one is yours?",
+    error: "We couldn't look that up.",
+    errorLine: "Check your internet and try again.",
+    away:  "You can look up friends on the main site.",          // on claude.ai, where lookups are not allowed
+    back:  "Do mine instead",
+    other: "See another friend",
+    mine:  "Do my own",
+    /* the switch on the card screen */
+    share: "Let friends find my Wrapped",
+    off:   "Off. Only you can see it.",
+    on:    "On. Anyone who types \"{name}\" can see your answers and the names you added.",
+    fail:  "That didn't save. Check your internet and try again.",
+    site:  "https://loveseal-wrapped.vercel.app"
+  },
 
   sundays: {
     title:  "How many Sundays did you make it?",
@@ -348,7 +370,7 @@ window.WRAP = {
   card: {
     title: "this one is yours.",         // after their name
     photo: "Add your photo",
-    line:  "Press and hold the card to save it (right-click on a computer), then post it to your story."
+    line:  "Press and hold the card to save it, then post it."
   },
 
   closer: {

@@ -335,6 +335,16 @@ h2,.big{font:900 calc(var(--u)*8)/1.02 Figtree,sans-serif;letter-spacing:-.045em
 #top1 img{left:calc(var(--u)*-8);right:auto!important;width:calc(100% + var(--u)*16)!important;border-radius:0!important}
 #calendar h2{max-width:none!important}#calendar .rank strong{font-size:calc(var(--u)*5.8);margin:0}
 
+/* looking up a friend, over the opening screen */
+#find{position:absolute;inset:0;z-index:6;background:var(--grape);color:#fff;display:flex;flex-direction:column;gap:calc(var(--u)*4);padding:calc(56px + var(--top)) calc(var(--u)*8) calc(var(--u)*7);animation:wipe .4s cubic-bezier(.7,0,.2,1)}
+#find h2{font-size:calc(var(--u)*12)}#find>img{flex:1;min-height:0;width:100%;object-fit:contain;border-radius:calc(var(--u)*6)}#find form,#find .btn{flex:none}#find form button{background:var(--lemon);color:var(--ink)}#find .btn{background:none;box-shadow:inset 0 0 0 2px #ffffff80}
+#hits{display:none;flex:1;min-height:0;overflow-y:auto;touch-action:pan-y;flex-direction:column;gap:8px}#hits:not(:empty){display:flex}#find:has(#hits button)>img{display:none}
+#hits button{flex:none;display:flex;align-items:center;gap:12px;background:#fff;color:var(--ink);border-radius:calc(var(--u)*5);padding:8px 16px 8px 8px;font-size:14px;line-height:1.25}#hits img{width:52px;aspect-ratio:1;object-fit:cover;object-position:50% 25%;border-radius:calc(var(--u)*3.6)}#hits span{flex:1}#hits strong{display:block;font-weight:900;font-size:18px;letter-spacing:-.03em}#hits svg{width:9px;fill:none;stroke:#E0112B;stroke-width:3.4}
+/* the switch that lets friends find you */
+#open{flex:none;display:flex;align-items:center;gap:12px;width:100%;min-height:48px;padding:7px 14px 7px 10px;border-radius:24px;background:#ffffff24;color:#fff}
+#open i{flex:none;position:relative;width:46px;height:28px;border-radius:14px;background:#120718;transition:background .2s}#open i::after{content:"";position:absolute;left:3px;top:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:translate .2s}
+#open[aria-checked=true] i{background:var(--lemon)}#open[aria-checked=true] i::after{translate:18px 0;background:var(--ink)}#open b{display:block;font-weight:800;font-size:15px;line-height:1.15}#open small{display:block;font-size:12.5px;line-height:1.2}
+
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>

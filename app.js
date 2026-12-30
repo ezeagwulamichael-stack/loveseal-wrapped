@@ -16,11 +16,16 @@ W.pass.list = W.themes.list.map(x => ({ text: x.name, img: x.img }));
 /* ---------- answers: kept on this phone only ---------- */
 const KEY = `loveseal-answers-${W.year}-v3`, max = +W.numbers.list[0].n || 52;
 const BLANK = { name: '', services: null, where: '', word: '', without: '', saying: '', guess: null, turned: '', grew: '', pass: '', how: '', events: [], songs: [], love: [], tags: [], look: 0 };
-let A = { ...BLANK }, demo = false;
-try { A = { ...A, ...JSON.parse(localStorage.getItem(KEY)) }; } catch {}
-const set = (k, v) => { A = { ...A, [k]: v }; if (!demo) try { localStorage.setItem(KEY, JSON.stringify(A)); } catch {} paint(); };
+/* demo: someone else's Wrapped is on screen, so nothing is saved */
+const own = () => { try { return { ...BLANK, ...JSON.parse(localStorage.getItem(KEY)) }; } catch { return { ...BLANK }; } };
+let A = own(), demo = false;
+const set = (k, v) => { A = { ...A, [k]: v }; if (!demo) try { localStorage.setItem(KEY, JSON.stringify(A)); } catch {} if (!demo) keep(); paint(); };
 const flip = (k, v) => set(k, A[k].includes(v) ? A[k].filter(x => x !== v) : [...A[k], v]);
 const name = () => A.name || 'Friend';
+/* this phone's own pass for sharing: which entry is theirs, and the key to change it */
+const PASS = `loveseal-pass-${W.year}`, hex = n => [...crypto.getRandomValues(new Uint8Array(n))].map(x => x.toString(16).padStart(2, '0')).join(''), fresh = () => ({ id: hex(8), key: hex(16), on: false, name: '' });
+let pass = fresh(), wait = 0; try { pass = { ...pass, ...JSON.parse(localStorage.getItem(PASS)) }; } catch {}
+const keep = () => later();
 let photo = '';   // the member's own picture, never stored or sent
 
 /* ---------- slides: twelve questions, then twenty-two screens ---------- */
@@ -52,7 +57,8 @@ const slides = [
     <div id="env"><svg viewBox="0 0 160 108" aria-hidden="true"><defs>${ART.DEFS}</defs><rect width="160" height="108" rx="5" fill="#C9367A"/><rect x="3" y="3" width="154" height="60" fill="url(#sun)"/></svg>
       <form id="letter"><label class="ask" for="who">${esc(W.opener.ask)}</label><div class="say"><input id="who" placeholder="Your first name" maxlength="16" autocomplete="given-name" enterkeyhint="go"></div><button class="btn">That's me</button></form>
       <svg viewBox="0 0 160 108" aria-hidden="true"><path d="M0 5L74 60Q80 64 86 60L160 5V103a5 5 0 0 1-5 5H5a5 5 0 0 1-5-5Z" fill="#FFB5D2"/><path d="M1 106L70 54Q80 47 90 54L159 106Q157 108 155 108H5Q3 108 1 106Z" fill="#FFD0E2"/></svg><svg id="fsvg" viewBox="0 0 160 108" aria-hidden="true"><path id="flap" d="M0 5a5 5 0 0 1 5-5H155a5 5 0 0 1 5 5L88 62Q80 68 72 62Z" fill="#FF9CC4"/></svg>
-      <button id="seal" aria-label="Open your Wrapped">${SEAL}${SEAL}</button></div><p id="hint">${esc(W.opener.hint)}</p><button id="skip">${esc(W.opener.skip)}</button>` },
+      <button id="seal" aria-label="Open your Wrapped">${SEAL}${SEAL}</button></div><p id="hint">${esc(W.opener.hint)}</p><button id="skip">${esc(W.opener.skip)}</button>
+    <div id="find" hidden><h2></h2><p class="ask"></p><img alt=""><div id="hits"></div><form class="say"><input aria-label="${esc(W.find.ask)}" placeholder="${esc(W.find.ask)}" maxlength="16" autocomplete="off" enterkeyhint="search"><button>${esc(W.find.button)}</button></form><button class="btn" id="fback">${esc(W.find.back)}</button></div>` },
 
   { id: 'sundays', bg: 'pink', fg: 'night', ask: true, art: 'songs', html: slider('services', W.sundays.title, max, `of ${max} Sundays`, W.sundays.button) },
 
@@ -139,11 +145,11 @@ const slides = [
     <div class="main"><h2 class="in" id="ctitle"></h2><img id="shotcard" alt="Your card is being made">
     <div class="tools in" style="--i:2"><div id="looks">${CARD.LOOKS.map((l, i) => `<button data-l="${i}" aria-label="${l.name}" style="background:linear-gradient(135deg,${l.bg} 34%,${l.band} 34% 67%,${l.pop} 67%)"></button>`).join('')}</div><label class="btn" id="pic"><span></span><input type="file" accept="image/*" aria-label="Add your photo"></label></div>
     <div class="acts in" style="--i:3"><a class="btn hi" id="save" download="my-loveseal-wrapped.png">Save</a><button class="btn w" id="share" hidden>Share</button><button class="btn w" id="words">Copy text</button></div>
-    <p class="sm in" style="--i:4" id="tip">${esc(W.card.line)}</p></div>` },
+    <button class="in" id="open" role="switch" style="--i:4"><i></i><span><b>${esc(W.find.share)}</b><small></small></span></button><p class="sm in" style="--i:5" id="tip">${esc(W.card.line)}</p></div>` },
 
   { id: 'closer', bg: 'night', fg: 'white', html: `
     <div id="wall" aria-hidden="true">${[0, 1, 2].map(k => { const c = W.closer.wall.filter((_, i) => i % 3 === k).map(x => `<img src="${esc(pic(x))}" alt="">`).join(''); return `<div>${c}${c}</div>`; }).join('')}</div>
-    <div class="main"><p class="big in" style="--i:2">${esc(W.closer.big)}</p><p class="lead in" style="--i:7">${esc(W.closer.line)}</p></div><div class="foot"><span>${SEAL}LoveSeal</span><a id="send" href="#closer" target="_blank" rel="noopener">Send in my answers</a><button id="again">Start again</button></div>` }
+    <div class="main"><p class="big in" style="--i:2">${esc(W.closer.big)}</p><p class="lead in" style="--i:7">${esc(W.closer.line)}</p></div><div class="foot"><span>${SEAL}LoveSeal</span><a id="send" href="#closer" target="_blank" rel="noopener">Send in my answers</a><button id="other" hidden>${esc(W.find.other)}</button><button id="again"></button></div>` }
 ];
 const FIRST = slides.findIndex(s => s.id === 'cover');   // where the questions end and the story starts
 
@@ -206,10 +212,10 @@ function paint() {
   $$('[data-q]').forEach(b => { const q = b.dataset.q, v = W[q].list[b.dataset.o].text; b.setAttribute('aria-pressed', q === 'relive' ? A.events[0] === v : A[q] === v); });
   /* the story */
   $('#dear').textContent = `${W.cover.dear} ${name()},`;
-  $('#made').textContent = W.numbers.list[0].label + '.' + (A.services == null ? '' : ` You made ${A.services}.`);
+  $('#made').textContent = W.numbers.list[0].label + '.' + (A.services == null ? '' : ` ${demo ? name() : 'You'} made ${A.services}.`);
   const real = +W.count.n || 0, off = Math.abs(real - A.guess), g = $('#count'); $('#total').innerHTML = `<b data-n="${real || A.guess || ''}">${real || A.guess || ''}</b>`;
   g.querySelector('.lead').textContent = real ? W.count.unit : W.count.wait;
-  g.querySelector('.ask').textContent = !real || !A.guess ? '' : off === 0 ? `You guessed ${A.guess}. Spot on. Were you counting?` : `You guessed ${A.guess}. ${off <= 10 ? 'So close!' : A.guess < real ? 'We went live more than you thought.' : 'You were generous.'}`;
+  g.querySelector('.ask').textContent = !real || !A.guess ? '' : demo ? `${name()} guessed ${A.guess}.` : off === 0 ? `You guessed ${A.guess}. Spot on. Were you counting?` : `You guessed ${A.guess}. ${off <= 10 ? 'So close!' : A.guess < real ? 'We went live more than you thought.' : 'You were generous.'}`;
   $$('[data-th]').forEach(e => e.classList.toggle('mine', [A.turned, A.grew, A.pass].includes(e.dataset.th)));
   $$('[data-w]').forEach(e => { const k = e.dataset.w; e.parentNode.hidden = !A[k]; e.querySelector('strong').textContent = A[k]; const p = pic(W[k].list.find(x => x.text === A[k])?.img || W.growth.img), m = e.querySelector('img'); if (m.getAttribute('src') !== p) m.src = p; if (k === 'pass') e.querySelector('small').textContent = A.how; });
   $$('[data-s]').forEach(e => e.classList.toggle('mine', e.dataset.s === A.saying));
@@ -218,7 +224,10 @@ function paint() {
   const top = song(A.songs[disc] || A.songs[0]) || W.songs.list[0]; if ($('#disc img').getAttribute('src') !== pic(top.img)) $('#disc img').src = pic(top.img);
   $$('#bands li').forEach((l, i) => { const on = i === team, sent = A.love.includes(W.teams.list[i].name); l.classList.toggle('open', on); l.classList.toggle('sent', sent); l.querySelector('.name').setAttribute('aria-expanded', on); l.querySelector('.more').inert = !on; l.querySelector('[data-love]').textContent = sent ? 'Love sent ♥' : 'Send love'; });
   $('#bloopers').classList.toggle('out', dark); $('#nepa').textContent = dark ? W.bloopers.on : W.bloopers.off;
-  $('#ctitle').textContent = `${name()}, ${W.card.title}`; $('#pic span').textContent = photo ? 'Change photo' : W.card.photo; press('[data-l]', i => i === A.look);
+  $$('.warm em').forEach(e => { e.lastChild.textContent = demo ? `${name()}'s pick` : W.themes.mine; }); $$('#sayings small').forEach(e => { e.lastChild.textContent = demo ? `${name()}'s favourite` : W.sayings.mine; });
+  $('#send').hidden = $('#open').hidden = $('#pic').hidden = demo; $('#other').hidden = !demo; $('#again').textContent = demo ? W.find.mine : 'Start again';
+  $('#open').setAttribute('aria-checked', !!pass.on); if (!$('#open').classList.contains('oops')) $('#open small').textContent = pass.on ? W.find.on.replace('{name}', name()) : W.find.off;
+  $('#ctitle').textContent = demo ? `${name()}'s ${W.year} Wrapped` : `${name()}, ${W.card.title}`; $('#pic span').textContent = photo ? 'Change photo' : W.card.photo; press('[data-l]', i => i === A.look);
   /* the first name is the biggest; every name is sized to fit its line, and the whole pile to fit its space */
   $('#tags').innerHTML = A.tags.length ? pile(A.tags, [15, 10.5, 8.5, 7, 7, 7], 54, 38).map(([t, z], i) => `<button data-x="${i}" aria-label="Remove ${esc(t)}" style="font-size:calc(var(--u)*${z})">${esc(t)}<i>×</i></button>`).join('') : `<p>${esc(W.cta.empty)}</p>`;
   $('#own-tag input').placeholder = A.tags.length >= 6 ? W.cta.full : W.cta.ask;
@@ -236,7 +245,7 @@ const go = i => {
   $('#bars').innerHTML = slides.slice(from, to).map((_, k) => `<i><b style="transform:scaleX(${from + k <= i ? 1 : 0})"></b></i>`).join('');
   $('#top').style.setProperty('--tc', slides[i].fg === 'white' ? '#fff' : '#120718');
   $('#prev').disabled = !i; $('#next').disabled = i === slides.length - 1;
-  if (id === 'hello') els[0].classList.remove('open'); $('#letter').inert = true;
+  if (id === 'hello') els[0].classList.remove('open'); else search(false); $('#letter').inert = true;
   if (['numbers', 'count', 'themes', 'series'].includes(id)) countUp(els[i]);
   if (id === 'persona') showPersona(persona());
   if (i === FIRST) { warmUp(0); W.moments.list.forEach(m => { if (m.still) new Image().src = m.still; }); }
@@ -248,19 +257,19 @@ const go = i => {
 const openSeal = () => { if (els[0].classList.contains('open')) return; els[0].classList.add('open'); $('#letter').inert = false; if (matchMedia('(hover:hover)').matches) setTimeout(() => { if (here('hello')) $('#who').focus({ preventScroll: true }); }, 1100); };
 const answered = () => { const id = slides[cur].id; return !slides[cur].ask || (id === 'hello' ? !!A.name && !demo : id === 'sundays' ? A.services != null : id === 'relive' ? !!A.events.length : !!A[id]); };
 const next = () => {
-  if (busy) return;
+  if (busy || !$('#find').hidden) return;
   if (here('hello') && !els[0].classList.contains('open')) return openSeal();
   if (!answered()) { const e = $(here('hello') ? '#letter .say' : here('sundays') || here('guess') ? `#${slides[cur].id} .btn` : `#${slides[cur].id} .opts`); e.classList.remove('nudge'); void e.offsetWidth; e.classList.add('nudge'); return; }
-  go(cur + 1);
+  go(cur + (demo && slides[cur + 1]?.id === 'cta' ? 2 : 1));
 };
-const prev = () => { if (!busy) go(cur - 1); };
+const prev = () => { if (busy || !$('#find').hidden) return; if (demo && cur === FIRST) return home(true); go(cur - (demo && slides[cur - 1]?.id === 'cta' ? 2 : 1)); };
 
 /* tap right or left, or swipe */
-let down = null; const live = 'button,input,select,label,a,form,#shotcard,#top,#shot,.tally';
+let down = null; const live = 'button,input,select,label,a,form,#shotcard,#top,#shot,#find,.tally';
 stage.addEventListener('pointerdown', e => { if (e.target.closest(live)) return; if (document.activeElement?.matches('input:not([type=range])')) { document.activeElement.blur(); return; } down = { x: e.clientX, t: performance.now() }; });
 /* a swipe may also start on a button; it then counts as a swipe and not as a press */
 let start = null, swiped = false;
-stage.addEventListener('pointerdown', e => { swiped = false; start = e.target.closest('input,#shot') ? null : { x: e.clientX, y: e.clientY }; });
+stage.addEventListener('pointerdown', e => { swiped = false; start = e.target.closest('input,#shot,#find') ? null : { x: e.clientX, y: e.clientY }; });
 stage.addEventListener('click', e => { if (swiped) { e.preventDefault(); e.stopPropagation(); swiped = false; } }, true);
 addEventListener('pointerup', e => {
   const s = start, d = down; start = down = null; if (!s) return;
@@ -275,9 +284,36 @@ addEventListener('keydown', e => { if (e.target.closest?.('input')) return; if (
 $('#next').onclick = next; $('#prev').onclick = prev; $('#seal').onclick = openSeal;
 
 /* ---------- the questions ---------- */
-const leaveDemo = () => { if (!demo) return; demo = false; A = { ...BLANK }; };
+const leaveDemo = () => { if (!demo) return; demo = false; A = own(); };
+
+/* ---------- finding a friend, and letting friends find you ---------- */
+const API = (/(^localhost|vercel\.app)$/.test(location.hostname) ? '' : W.find.site) + '/api/wrapped';
+const ask = async (url, body) => { const c = new AbortController(), t = setTimeout(() => c.abort(), 20000); try { const r = await fetch(url, { signal: c.signal, ...(body ? { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) } : {}) }); if (!r.ok) throw r.status; return await r.json(); } finally { clearTimeout(t); } };
+const say = (title, line, face = 'smile', n = '') => { const q = s => s.replace('{name}', n); $('#find h2').textContent = q(title); $('#find .ask').textContent = q(line); $('#find>img').src = pic('art:' + face); $('#hits').innerHTML = ''; };
+const search = on => { $('#find').hidden = !on; $('#skip').hidden = $('#hint').hidden = on; $('#env').inert = on; if (here('hello')) $('#top').style.setProperty('--tc', on ? '#fff' : '#120718'); if (on) { say(W.find.title, W.find.line); $('#find input').value = ''; if (matchMedia('(hover:hover)').matches) $('#find input').focus({ preventScroll: true }); } };
+/* back to the member's own answers */
+const home = find => { leaveDemo(); paint(); go(0); search(!!find); };
+/* only the shapes this page expects, whatever comes back */
+const tidy = w => { const s = (v, n = 120) => typeof v === 'string' ? v.slice(0, n) : '', l = (v, n) => Array.isArray(v) ? v.filter(x => typeof x === 'string').slice(0, n) : [], d = v => Number.isFinite(v) ? v : null; return { ...BLANK, name: s(w.name, 16), services: d(w.services), guess: d(w.guess), look: CARD.LOOKS[w.look] ? w.look : 0, ...Object.fromEntries(['where', 'word', 'without', 'saying', 'turned', 'grew', 'pass', 'how'].map(k => [k, s(w[k])])), events: l(w.events, 12), songs: l(w.songs, 12), tags: l(w.tags, 6) }; };
+const view = w => { demo = true; photo = ''; disc = 0; A = tidy(w); search(false); paint(); go(FIRST); };
+$('#skip').onclick = () => search(true); $('#fback').onclick = () => { search(false); openSeal(); };
+$('#find form').onsubmit = async e => {
+  e.preventDefault(); const i = $('#find input'), b = $('#find form button'), n = i.value.trim(); if (!n) return i.focus(); if (b.disabled) return; i.blur(); b.disabled = true; b.textContent = W.find.wait;
+  try {
+    const { list } = await ask(`${API}?name=${encodeURIComponent(n)}`); if ($('#find').hidden) return;
+    if (!list.length) { say(W.find.none, W.find.noneLine, 'ghost', n); i.value = ''; }
+    else if (list.length === 1) view(list[0].w);
+    else { say(W.find.many, W.find.manyLine, 'smile', n); const all = list.map(x => tidy(x.w)); $('#hits').innerHTML = all.map((w, k) => { const was = A; A = w; const p = W.personas.list[persona()]; A = was; return `<button data-h="${k}"><img src="${esc(pic(p.img || 'art:' + p.face))}" alt=""><span><strong>${esc(w.name)}</strong>${esc(p.name)}${w.services ? `, ${w.services}\u00a0Sundays` : ''}</span>${CHEV}</button>`; }).join(''); $$('[data-h]').forEach(h => h.onclick = () => view(all[h.dataset.h])); }
+  } catch { window.claude ? say(W.find.away, W.find.site.replace('https://', ''), 'runner') : say(W.find.error, W.find.errorLine, 'runner'); }
+  finally { b.disabled = false; b.textContent = W.find.button; }
+};
+/* sharing is off until the member turns it on. The key that allows changes stays on this phone */
+const later = () => { if (demo || !pass.on) return; clearTimeout(wait); wait = setTimeout(() => put().catch(() => {}), 1500); };
+const note = () => { try { localStorage.setItem(PASS, JSON.stringify(pass)); } catch {} };
+const put = async () => { if (demo || !A.name) return; if (pass.name && pass.name !== A.name) await ask(API, { id: pass.id, key: pass.key, name: pass.name, off: true }); const { name, services, where, word, without, saying, guess, turned, grew, pass: taking, how, events, songs, tags, look } = A; await ask(API, { id: pass.id, key: pass.key, w: { name, services, where, word, without, saying, guess, turned, grew, pass: taking, how, events, songs, tags, look } }); pass.name = A.name; note(); };
+const pull = async () => { clearTimeout(wait); if (pass.name) await ask(API, { id: pass.id, key: pass.key, name: pass.name, off: true }); pass = { ...fresh() }; note(); };
+$('#open').onclick = async () => { const b = $('#open'); if (b.disabled) return; b.disabled = true; b.classList.remove('oops'); const on = !pass.on; pass.on = on; paint(); try { if (on) await put(); else await pull(); note(); } catch { pass.on = !on; b.classList.add('oops'); b.querySelector('small').textContent = W.find.fail; } b.disabled = false; paint(); if (on && pass.on) hearts(b); };
 $('#letter').onsubmit = e => { e.preventDefault(); const v = $('#who').value.trim(); if (!v) { $('#who').placeholder = "Don't be shy"; $('#who').focus(); return; } leaveDemo(); set('name', v); go(1); };
-$('#skip').onclick = () => { const s = W.sample, t = q => W[q].list[s[q]]?.text || ''; demo = true; photo = ''; A = { ...BLANK, name: s.name, services: s.services, where: t('where'), word: t('word'), without: t('without'), saying: t('saying'), guess: s.guess, turned: t('turned'), grew: t('grew'), pass: t('pass'), how: t('how'), events: [t('relive')].filter(Boolean), tags: s.tags || [] }; paint(); go(FIRST); };
 /* the number follows the finger anywhere on the line; some phones only let you drag the logo itself */
 $$('.range').forEach(r => {
   const k = r.dataset.r, slide = e => { const b = r.getBoundingClientRect(), v = Math.round(Math.min(1, Math.max(0, (e.clientX - b.left - 28) / (b.width - 56))) * r.max); if (v !== (A[k] ?? 0)) set(k, v || null); };
@@ -357,7 +393,8 @@ $('#cheer').onclick = () => { const v = $('#own-tag input').value.trim(); if (v)
 $('#tags').onclick = e => { const b = e.target.closest('[data-x]'); if (b) set('tags', A.tags.filter((_, i) => i !== +b.dataset.x)); };
 $('#send').onclick = () => { const more = [['Live broadcasts, my guess', A.guess], ['How I will share it', A.how], ['7:30 on Sunday', A.where], ['When the word gets intense', A.word], ['Thanksgiving needs', A.without], ['Sent love to', A.love.join(', ')]].filter(r => r[1]).map(r => r.join(': ')); $('#send').href = `https://wa.me/${String(W.cta.sendTo).replace(/\D/g, '')}?text=${encodeURIComponent([summary(), ...more].join('\n'))}`; };
 $('#mycard').onclick = () => go(slides.findIndex(s => s.id === 'card'));
-$('#again').onclick = () => { demo = false; A = { ...BLANK }; dark = false; team = disc = 0; if (photo) URL.revokeObjectURL(photo); photo = ''; try { localStorage.removeItem(KEY); } catch {} paint(); go(0); };
+$('#other').onclick = () => home(true);
+$('#again').onclick = () => { if (demo) return home(); if (pass.on || pass.name) pull().catch(() => {}); demo = false; A = { ...BLANK }; dark = false; team = disc = 0; if (photo) URL.revokeObjectURL(photo); photo = ''; try { localStorage.removeItem(KEY); } catch {} paint(); go(0); };
 
 /* ---------- start ---------- */
 paint(); document.fonts?.load('900 40px Figtree').then(paint).catch(() => {});
