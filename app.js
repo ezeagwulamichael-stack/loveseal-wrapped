@@ -10,10 +10,14 @@ const pic = s => !s ? 'images/logo.png' : s.startsWith('art:') ? ART.poster(s.sl
 /* the two questions whose options come from lists further down the content file */
 W.saying.list = W.sayings.list.filter(x => x.text).map(x => ({ text: x.text, img: x.full || x.img }));
 W.relive.list = W.calendar.list.map(x => ({ text: x.name, img: x.img }));
+W.turned.list = W.turned.options.map(text => ({ text }));
+W.grew.list = W.series.list.map(x => ({ text: x.name }));
+W.pass.list = W.themes.list.map(x => ({ text: x.name }));
+W.how.list = W.how.options.map(text => ({ text }));
 
 /* ---------- answers: kept on this phone only ---------- */
 const KEY = `loveseal-answers-${W.year}-v3`, max = +W.numbers.list[0].n || 52;
-const BLANK = { name: '', services: null, where: '', word: '', without: '', saying: '', events: [], songs: [], love: [], tags: [], look: 0 };
+const BLANK = { name: '', services: null, where: '', word: '', without: '', saying: '', guess: null, turned: '', grew: '', pass: '', how: '', events: [], songs: [], love: [], tags: [], look: 0 };
 let A = { ...BLANK }, demo = false;
 try { A = { ...A, ...JSON.parse(localStorage.getItem(KEY)) }; } catch {}
 const set = (k, v) => { A = { ...A, [k]: v }; if (!demo) try { localStorage.setItem(KEY, JSON.stringify(A)); } catch {} paint(); };
@@ -21,13 +25,26 @@ const flip = (k, v) => set(k, A[k].includes(v) ? A[k].filter(x => x !== v) : [..
 const name = () => A.name || 'Friend';
 let photo = '';   // the member's own picture, never stored or sent
 
-/* ---------- slides: seven questions, then twelve screens ---------- */
+/* ---------- slides: twelve questions, then twenty-one screens ---------- */
 const foot = note => `<div class="foot"><span>${SEAL}LoveSeal</span>${note ? `<span>${esc(note)}</span>` : ''}</div>`;
 const li = (list, f) => list.map((x, i) => `<li class="in" style="--i:${i + 1}">${f(x, i)}</li>`).join('');
 const BANDS = [['#FF5FA2', '#120718'], ['#3B2BFF', '#fff'], ['#F4FF52', '#120718'], ['#EF6650', '#120718'], ['#B3ADFF', '#120718']];
 const CHEV = '<svg class="chev" viewBox="0 0 12 20" aria-hidden="true"><path d="m2 2 8 8-8 8"/></svg>';
 const quiz = (id, bg, fg, art) => ({ id, bg, fg, art, ask: true, html: `
     <div class="main"><h2 class="in">${esc(W[id].title)}</h2><div class="opts">${W[id].list.map((x, i) => `<button class="in${x.img ? ' has' : ''}" style="--i:${i + 1}" data-q="${id}" data-o="${i}">${x.img ? `<img class="th" src="${esc(pic(x.img))}" alt="">` : ''}<span>${esc(x.text)}</span>${CHEV}<i>${SEAL}</i></button>`).join('')}</div></div>` });
+
+/* a number to slide to, and a question answered by tapping a short line or typing one */
+const slider = (k, title, max, unit, button) => `
+    <div class="main"><h2 class="in">${esc(title)}</h2><div class="tally in" data-tally="${k}" style="--i:1"><output></output><p>${esc(unit)}<b></b></p></div>
+    <div class="stack in" style="--i:2"><input class="range" data-r="${k}" type="range" min="0" value="0" max="${max}" aria-label="${esc(title)}"><button class="btn" data-lock="${k}">${esc(button)}</button></div></div>`;
+const lines = id => `<div class="opts tight">${W[id].list.map((x, i) => `<button class="in" style="--i:${i + 1}" data-q="${id}" data-o="${i}"><span>${esc(x.text)}</span>${CHEV}<i>${SEAL}</i></button>`).join('')}</div>
+    <form class="say own in" style="--i:${W[id].list.length + 1}" data-own="${id}"><input aria-label="${esc(W[id].own)}" placeholder="${esc(W[id].own)}" maxlength="60" autocomplete="off" enterkeyhint="done"><button>Add</button></form>`;
+
+/* the answer screens: bars with a number, and a dated list. The member's own answers are marked */
+const bars = (id, bg, fg, art) => { const t = W[id], top = Math.max(...t.list.map(x => x.n)); return { id, bg, fg, art, warm: true, html: `
+    <div class="main barlist"><h2 class="in">${esc(t.title)}</h2><ol>${li(t.list, x => `<div data-th="${esc(x.name)}"><strong>${esc(x.name)}<em>${SEAL}${esc(t.mine)}</em></strong><b data-n="${x.n}">${x.n}</b><i style="--w:${x.n / top * 100}%"></i><p>${esc(x.line)}</p></div>`)}</ol><p class="sm in" style="--i:7">${esc(t.line)}</p></div>${foot(t.note)}` }; };
+const dates = (id, bg, fg, art) => ({ id, bg, fg, art, warm: true, html: `
+    <div class="main dates"><h2 class="in">${esc(W[id].title)}</h2><ol>${li(W[id].list, x => `<div data-th="${esc(x.pick || x.name)}"><b>${esc(x.when)}</b><p><strong>${esc(x.name)}<em>${SEAL}${esc(W[id].mine)}</em></strong>${esc(x.line)}</p></div>`)}</ol></div>${foot('')}` });
 
 const slides = [
   { id: 'hello', bg: 'coral', fg: 'night', ask: true, html: `
@@ -37,15 +54,18 @@ const slides = [
       <svg viewBox="0 0 160 108" aria-hidden="true"><path d="M0 5L74 60Q80 64 86 60L160 5V103a5 5 0 0 1-5 5H5a5 5 0 0 1-5-5Z" fill="#FFB5D2"/><path d="M1 106L70 54Q80 47 90 54L159 106Q157 108 155 108H5Q3 108 1 106Z" fill="#FFD0E2"/></svg><svg id="fsvg" viewBox="0 0 160 108" aria-hidden="true"><path id="flap" d="M0 5a5 5 0 0 1 5-5H155a5 5 0 0 1 5 5L88 62Q80 68 72 62Z" fill="#FF9CC4"/></svg>
       <button id="seal" aria-label="Open your Wrapped">${SEAL}${SEAL}</button></div><p id="hint">${esc(W.opener.hint)}</p><button id="skip">${esc(W.opener.skip)}</button>` },
 
-  { id: 'sundays', bg: 'pink', fg: 'night', ask: true, art: 'songs', html: `
-    <div class="main"><h2 class="in">${esc(W.sundays.title)}</h2><div id="tally" class="in" style="--i:1"><output for="range"></output><p>of ${max} Sundays<b id="verdict"></b></p></div>
-    <div class="stack in" style="--i:2"><input id="range" type="range" min="0" value="0" max="${max}" aria-label="Sundays attended"><button class="btn" id="lock">${esc(W.sundays.button)}</button></div></div>` },
+  { id: 'sundays', bg: 'pink', fg: 'night', ask: true, art: 'songs', html: slider('services', W.sundays.title, max, `of ${max} Sundays`, W.sundays.button) },
 
   quiz('where', 'lemon', 'night'),
   quiz('word', 'coral', 'night'),
   quiz('without', 'royal', 'white'),
   quiz('saying', 'mustard', 'night', 'sayings'),
   quiz('relive', 'lilac', 'night', 'calendar'),
+  { id: 'guess', bg: 'brick', fg: 'white', ask: true, warm: true, art: 'emberA', html: slider('guess', W.guess.title, W.guess.max, W.guess.unit, W.guess.button) },
+  { id: 'turned', bg: 'amber', fg: 'night', ask: true, warm: true, art: 'emberB', html: `<div class="main"><h2 class="in">${esc(W.turned.title)}</h2>${lines('turned')}</div>` },
+  { id: 'grew', bg: 'cocoa', fg: 'white', ask: true, warm: true, art: 'emberC', html: `<div class="main"><h2 class="in">${esc(W.grew.title)}</h2>${lines('grew')}</div>` },
+  { id: 'pass', bg: 'brick', fg: 'white', ask: true, warm: true, art: 'emberA', html: `<div class="main"><h2 class="in">${esc(W.pass.title)}</h2>${lines('pass')}</div>` },
+  { id: 'how', bg: 'amber', fg: 'night', ask: true, warm: true, art: 'emberB', html: `<div class="main"><h2 class="in">${esc(W.how.title)}</h2>${lines('how')}</div>` },
 
   { id: 'cover', bg: 'lemon', fg: 'night', art: 'yours', html: `
     <div class="main"><h2 class="in" id="dear"></h2><div id="year" class="in" style="--i:2;--img:url('${esc(W.cover.img)}')" aria-label="${W.year}"><span>${String(W.year).slice(0, 2)}</span><span>${String(W.year).slice(2)}</span></div>
@@ -85,6 +105,25 @@ const slides = [
     <div class="row in" style="--i:5">${ART.BLOOP.rug}<p>${esc(W.bloopers.rug)}</p></div>
     <div class="stack in" style="--i:7"><p class="ask">${esc(W.bloopers.end)}</p>${W.bloopers.give ? `<p class="ask">${esc(W.bloopers.give)}</p>` : ''}<button class="btn" id="nepa"></button></div></div>${foot('')}` },
 
+  { id: 'count', bg: 'amber', fg: 'night', warm: true, art: 'emberB', html: `
+    <div class="main"><h2 class="in">${esc(W.count.title)}</h2><div id="total" class="in" style="--i:1"></div><div class="in" style="--i:2"><p class="lead"></p><p class="ask"></p></div>
+    <ul class="in" style="--i:3">${W.count.rows.map(x => `<li><b>${esc(x.n)}</b>${esc(x.label)}</li>`).join('')}</ul></div>${foot('')}` },
+  dates('meet1', 'brick', 'white', 'emberA'),
+  dates('meet2', 'cocoa', 'white', 'emberC'),
+  { id: 'streams', bg: 'amber', fg: 'night', warm: true, art: 'emberB', html: `
+    <div class="main"><h2 class="in">${esc(W.streams.title)}</h2><ol>${li(W.streams.list, x => `<div><b>${esc(x.n)}</b><p><strong>${esc(x.name)}</strong>${esc(x.line)}</p></div>`)}</ol>
+    <div id="long" class="in" style="--i:7"><p>${esc(W.streams.long.label)}</p><b>${esc(W.streams.long.n)}</b><p>${esc(W.streams.long.line)}</p></div></div>${foot('')}` },
+  bars('series', 'cocoa', 'white', 'emberC'),
+  { id: 'kept', bg: 'amber', fg: 'night', warm: true, art: 'emberB', html: `
+    <div class="main"><h2 class="in">${esc(W.kept.title)}</h2><ol>${li(W.kept.list, x => `<strong>${esc(x.name)}</strong><p>${esc(x.line)}</p>`)}</ol></div>${foot('')}` },
+  bars('themes', 'cocoa', 'white', 'emberC'),
+  { id: 'emphasis', bg: 'brick', fg: 'white', warm: true, art: 'emberD', html: `
+    <div class="main"><p class="ask in">${esc(W.emphasis.top)}</p><h2 class="in" style="--i:1">${esc(W.emphasis.title)}</h2><img class="in" style="--i:2" src="${esc(pic(W.emphasis.img))}" alt="Pst. Thompson Ehima preaching"><p class="say2 in" style="--i:3">${esc(W.emphasis.line)}</p>
+    <ol>${li(W.emphasis.list, (x, i) => `<b>${i + 1}</b><span>${esc(x)}</span>`)}</ol><p class="ask in" style="--i:7">${esc(W.emphasis.verses)}</p></div>${foot('')}` },
+
+  { id: 'growth', bg: 'amber', fg: 'night', warm: true, art: 'emberB', html: `
+    <div class="main"><h2 class="in">${esc(W.growth.title)}</h2><ol>${li(['turned', 'grew', 'pass'], k => `<div data-w="${k}"><p class="ask">${esc(W.growth[k])}</p><strong></strong>${k === 'pass' ? '<small></small>' : ''}</div>`)}</ol></div>${foot('')}` },
+
   { id: 'card', bg: 'royal', fg: 'white', html: `
     <div class="main"><h2 class="in" id="ctitle"></h2><img id="shotcard" alt="Your card is being made">
     <div class="tools in" style="--i:2"><div id="looks">${CARD.LOOKS.map((l, i) => `<button data-l="${i}" aria-label="${l.name}" style="background:linear-gradient(135deg,${l.bg} 34%,${l.band} 34% 67%,${l.pop} 67%)"></button>`).join('')}</div><label class="btn" id="pic"><span></span><input type="file" accept="image/*" aria-label="Add your photo"></label></div>
@@ -102,7 +141,7 @@ const slides = [
 ];
 const FIRST = slides.findIndex(s => s.id === 'cover');   // where the questions end and the story starts
 
-stage.insertAdjacentHTML('beforeend', slides.map(s => `<section class="s${s.ask && s.id !== 'hello' ? ' quiz' : ''}" id="${s.id}" aria-label="${esc(W[s.id]?.title || s.id)}" style="--bg:var(--${s.bg});--fg:var(--${s.fg})">${ART.SCENES[s.art || s.id] ? '<canvas class="a k" width="0" height="0"></canvas><canvas class="a n" width="0" height="0"></canvas>' : ''}${s.html}</section>`).join('') + '<div id="shot" role="status" hidden></div>');
+stage.insertAdjacentHTML('beforeend', slides.map(s => `<section class="s${s.ask && s.id !== 'hello' ? ' quiz' : ''}${s.warm ? ' warm' : ''}" id="${s.id}" aria-label="${esc(W[s.id]?.title || s.id)}" style="--bg:var(--${s.bg});--fg:var(--${s.fg})">${ART.SCENES[s.art || s.id] ? '<canvas class="a k" width="0" height="0"></canvas><canvas class="a n" width="0" height="0"></canvas>' : ''}${s.html}</section>`).join('') + '<div id="shot" role="status" hidden></div>');
 const els = slides.map(s => document.getElementById(s.id)), here = id => slides[cur].id === id;
 
 /* collages are drawn when needed and dropped when far away, to stay light on phones */
@@ -144,12 +183,18 @@ const verdict = n => { const p = n / max; return p === 1 ? 'Every single one. Ar
 const song = n => W.songs.list.find(s => s.name === n);
 
 function paint() {
-  const n = A.services ?? 0, r = $('#range'); $('#tally output').textContent = n; if (+r.value !== n) r.value = n; r.style.setProperty('--p', n / max * 100 + '%'); $('#verdict').textContent = n ? verdict(n) : W.sundays.start;
+  $$('.range').forEach(r => { const k = r.dataset.r, n = A[k] ?? 0, t = $(`[data-tally=${k}]`); t.querySelector('output').textContent = n; if (+r.value !== n) r.value = n; r.style.setProperty('--p', n / r.max * 100 + '%'); t.querySelector('b').textContent = k === 'services' ? (n ? verdict(n) : W.sundays.start) : n ? W.guess.done : W.guess.start; });
+  $$('[data-own]').forEach(f => { const q = f.dataset.own, i = f.querySelector('input'), mine = A[q] && !W[q].list.some(x => x.text === A[q]); f.classList.toggle('mine', !!mine); if (document.activeElement !== i) i.value = mine ? A[q] : ''; });
   if (document.activeElement !== $('#who')) $('#who').value = demo ? '' : A.name;
   $$('[data-q]').forEach(b => { const q = b.dataset.q, v = W[q].list[b.dataset.o].text; b.setAttribute('aria-pressed', q === 'relive' ? A.events[0] === v : A[q] === v); });
   /* the story */
   $('#dear').textContent = `${W.cover.dear} ${name()},`;
   $('#made').textContent = W.numbers.list[0].label + '.' + (A.services == null ? '' : ` You made ${A.services}.`);
+  const real = +W.count.n || 0, off = Math.abs(real - A.guess), g = $('#count'); $('#total').innerHTML = `<b data-n="${real || A.guess || ''}">${real || A.guess || ''}</b>`;
+  g.querySelector('.lead').textContent = real ? W.count.unit : W.count.wait;
+  g.querySelector('.ask').textContent = !real || !A.guess ? '' : off === 0 ? `You guessed ${A.guess}. Spot on. Were you counting?` : `You guessed ${A.guess}. ${off <= 10 ? 'So close!' : A.guess < real ? 'We went live more than you thought.' : 'You were generous.'}`;
+  $$('[data-th]').forEach(e => e.classList.toggle('mine', [A.turned, A.grew, A.pass].includes(e.dataset.th)));
+  $$('[data-w]').forEach(e => { const k = e.dataset.w; e.parentNode.hidden = !A[k]; e.querySelector('strong').textContent = A[k]; if (k === 'pass') e.querySelector('small').textContent = A.how; });
   $$('[data-s]').forEach(e => e.classList.toggle('mine', e.dataset.s === A.saying));
   $$('[data-e]').forEach((b, i) => { const k = A.events.indexOf(W.calendar.list[i].name); b.setAttribute('aria-pressed', k >= 0); b.classList.toggle('first', k === 0); b.querySelector('.tick b').textContent = k >= 0 ? k + 1 : ''; });
   $$('[data-g]').forEach(b => { const k = A.songs.indexOf(b.dataset.g); b.setAttribute('aria-pressed', k >= 0); b.querySelector('.heart span').textContent = k >= 0 ? k + 1 : ''; });
@@ -171,7 +216,7 @@ const go = i => {
   $('#top').style.setProperty('--tc', slides[i].fg === 'white' ? '#fff' : '#120718');
   $('#prev').disabled = !i; $('#next').disabled = i === slides.length - 1;
   if (id === 'hello') els[0].classList.remove('open'); $('#letter').inert = true;
-  if (id === 'numbers') countUp(els[i]);
+  if (['numbers', 'count', 'themes', 'series'].includes(id)) countUp(els[i]);
   if (id === 'persona') showPersona(persona());
   if (i === FIRST) { warmUp(0); W.moments.list.forEach(m => { if (m.still) new Image().src = m.still; }); }
   if (id === 'moments') showMoment(0);
@@ -183,13 +228,13 @@ const answered = () => { const id = slides[cur].id; return !slides[cur].ask || (
 const next = () => {
   if (busy) return;
   if (here('hello') && !els[0].classList.contains('open')) return openSeal();
-  if (!answered()) { const e = $(here('hello') ? '#letter .say' : here('sundays') ? '#lock' : `#${slides[cur].id} .opts`); e.classList.remove('nudge'); void e.offsetWidth; e.classList.add('nudge'); return; }
+  if (!answered()) { const e = $(here('hello') ? '#letter .say' : here('sundays') || here('guess') ? `#${slides[cur].id} .btn` : `#${slides[cur].id} .opts`); e.classList.remove('nudge'); void e.offsetWidth; e.classList.add('nudge'); return; }
   go(cur + 1);
 };
 const prev = () => { if (!busy) go(cur - 1); };
 
 /* tap right or left, or swipe */
-let down = null; const live = 'button,input,select,label,a,form,#shotcard,#top,#shot,#tally';
+let down = null; const live = 'button,input,select,label,a,form,#shotcard,#top,#shot,.tally';
 stage.addEventListener('pointerdown', e => { if (e.target.closest(live)) return; if (document.activeElement?.matches('input:not([type=range])')) { document.activeElement.blur(); return; } down = { x: e.clientX, t: performance.now() }; });
 /* a swipe may also start on a button; it then counts as a swipe and not as a press */
 let start = null, swiped = false;
@@ -210,16 +255,20 @@ $('#next').onclick = next; $('#prev').onclick = prev; $('#seal').onclick = openS
 /* ---------- the questions ---------- */
 const leaveDemo = () => { if (!demo) return; demo = false; A = { ...BLANK }; };
 $('#letter').onsubmit = e => { e.preventDefault(); const v = $('#who').value.trim(); if (!v) { $('#who').placeholder = "Don't be shy"; $('#who').focus(); return; } leaveDemo(); set('name', v); go(1); };
-$('#skip').onclick = () => { const s = W.sample, t = q => W[q].list[s[q]]?.text || ''; demo = true; photo = ''; A = { ...BLANK, name: s.name, services: s.services, where: t('where'), word: t('word'), without: t('without'), saying: t('saying'), events: [t('relive')].filter(Boolean) }; paint(); go(FIRST); };
-$('#range').addEventListener('input', e => set('services', +e.target.value || null));
+$('#skip').onclick = () => { const s = W.sample, t = q => W[q].list[s[q]]?.text || ''; demo = true; photo = ''; A = { ...BLANK, name: s.name, services: s.services, where: t('where'), word: t('word'), without: t('without'), saying: t('saying'), guess: s.guess, turned: t('turned'), grew: t('grew'), pass: t('pass'), how: t('how'), events: [t('relive')].filter(Boolean) }; paint(); go(FIRST); };
 /* the number follows the finger anywhere on the line; some phones only let you drag the logo itself */
-const slide = e => { const r = $('#range'), b = r.getBoundingClientRect(), v = Math.round(Math.min(1, Math.max(0, (e.clientX - b.left - 28) / (b.width - 56))) * max); if (v !== (A.services ?? 0)) set('services', v || null); };
-$('#range').addEventListener('pointerdown', e => { $('#range').setPointerCapture?.(e.pointerId); slide(e); });
-$('#range').addEventListener('pointermove', e => { if (e.buttons) slide(e); });
-$('#lock').onclick = () => { if (!A.services) return next(); if (A.services === max) hearts($('#tally')); setTimeout(() => { if (here('sundays')) go(cur + 1); }, A.services === max ? 700 : 0); };
+$$('.range').forEach(r => {
+  const k = r.dataset.r, slide = e => { const b = r.getBoundingClientRect(), v = Math.round(Math.min(1, Math.max(0, (e.clientX - b.left - 28) / (b.width - 56))) * r.max); if (v !== (A[k] ?? 0)) set(k, v || null); };
+  r.addEventListener('input', () => set(k, +r.value || null));
+  r.addEventListener('pointerdown', e => { r.setPointerCapture?.(e.pointerId); slide(e); });
+  r.addEventListener('pointermove', e => { if (e.buttons) slide(e); });
+});
+$('[data-lock=services]').onclick = () => { if (!A.services) return next(); if (A.services === max) hearts($('[data-tally=services]')); setTimeout(() => { if (here('sundays')) go(cur + 1); }, A.services === max ? 700 : 0); };
+$('[data-lock=guess]').onclick = next;
+$$('[data-own]').forEach(f => f.onsubmit = e => { e.preventDefault(); const q = f.dataset.own, i = f.querySelector('input'), v = i.value.trim(); if (!v) { i.focus(); return; } i.blur(); set(q, v); next(); });
 /* pick an answer: the seal stamps it, its picture fills the screen, then the story moves on */
 $$('[data-q]').forEach(b => b.onclick = () => {
-  if (busy) return; busy = true; const q = b.dataset.q, x = W[q].list[b.dataset.o], at = cur;
+  if (busy) return;  busy = true; const q = b.dataset.q, x = W[q].list[b.dataset.o], at = cur;
   if (q === 'relive') set('events', [x.text, ...A.events.slice(1).filter(e => e !== x.text)]); else set(q, x.text);
   const done = () => { if (!busy) return; busy = false; if (cur === at) go(cur + 1); const s = $('#shot'); s.classList.add('bye'); setTimeout(() => { s.hidden = true; s.classList.remove('bye'); }, 320); };
   setTimeout(() => {
@@ -275,14 +324,14 @@ $('#pic input').onchange = e => { const f = e.target.files[0]; e.target.value = 
 $('#share').onclick = () => navigator.share({ files: [new File([blob], 'my-loveseal-wrapped.png', { type: 'image/png' })] }).catch(() => {});
 
 /* ---------- words to copy or send ---------- */
-const rows = () => [['Sundays', A.services == null ? '' : `${A.services} of ${max}`], ['Persona', W.personas.list[persona()].name], ['Saying I can\'t unhear', A.saying], ['Would relive', A.events.join(', ')], ['Top songs', A.songs.join(', ')]].filter(r => r[1]).map(r => r.join(': '));
+const rows = () => [['Sundays', A.services == null ? '' : `${A.services} of ${max}`], ['Persona', W.personas.list[persona()].name], ['Saying I can\'t unhear', A.saying], ['Would relive', A.events.join(', ')], ['Top songs', A.songs.join(', ')], ['What turned me', A.turned], ['What grew me', A.grew], ['Taking to 2027', A.pass]].filter(r => r[1]).map(r => r.join(': '));
 const summary = () => [`${name()}'s LoveSeal ${W.year} Wrapped`, ...rows()].join('\n');
 const copy = async (b, text, ok) => { const was = b.dataset.t0 ??= b.textContent; try { await navigator.clipboard.writeText(text); b.textContent = ok; } catch { b.textContent = "Couldn't copy"; } setTimeout(() => { b.textContent = was; }, 2200); };
 $('#words').onclick = e => copy(e.currentTarget, summary(), 'Copied');
 $('#copy').onclick = e => copy(e.currentTarget, (A.tags.length ? A.tags.join(', ') + ': ' : '') + W.cta.caption, 'Copied. Tag them!');
 $('#own-tag').onsubmit = e => { e.preventDefault(); const i = $('#own-tag input'), v = i.value.trim(); if (!v) { i.focus(); return; } i.blur(); i.value = ''; if (!A.tags.includes(v)) set('tags', [...A.tags, v]); };
 $('#tags').onclick = e => { const b = e.target.closest('[data-x]'); if (b) set('tags', A.tags.filter((_, i) => i !== +b.dataset.x)); };
-$('#send').onclick = () => { const more = [['7:30 on Sunday', A.where], ['When the word gets intense', A.word], ['Thanksgiving needs', A.without], ['Sent love to', A.love.join(', ')], ['Made my year', A.tags.join(', ')]].filter(r => r[1]).map(r => r.join(': ')); $('#send').href = `https://wa.me/${String(W.cta.sendTo).replace(/\D/g, '')}?text=${encodeURIComponent([summary(), ...more].join('\n'))}`; };
+$('#send').onclick = () => { const more = [['Live broadcasts, my guess', A.guess], ['How I will share it', A.how], ['7:30 on Sunday', A.where], ['When the word gets intense', A.word], ['Thanksgiving needs', A.without], ['Sent love to', A.love.join(', ')], ['Made my year', A.tags.join(', ')]].filter(r => r[1]).map(r => r.join(': ')); $('#send').href = `https://wa.me/${String(W.cta.sendTo).replace(/\D/g, '')}?text=${encodeURIComponent([summary(), ...more].join('\n'))}`; };
 $('#mycard').onclick = () => go(slides.findIndex(s => s.id === 'card'));
 $('#again').onclick = () => { demo = false; A = { ...BLANK }; dark = false; team = disc = 0; if (photo) URL.revokeObjectURL(photo); photo = ''; try { localStorage.removeItem(KEY); } catch {} paint(); go(0); };
 

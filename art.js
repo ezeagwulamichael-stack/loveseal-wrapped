@@ -56,10 +56,19 @@ const mosaic = (g, x, y, w, h, cols, cell = 3, edge = 'b') => {
 };
 const ball = (g, x, y, r, cols = STEEL) => { const f = g.createRadialGradient(x - r * .35, y - r * .4, r * .05, x, y, r); [...cols].reverse().forEach((c, i, a) => f.addColorStop(i / (a.length - 1), c)); g.fillStyle = f; g.beginPath(); g.arc(x, y, r, 0, TAU); g.fill(); };
 const discs = (g, x, y, r, a, b, n = 13) => { for (let i = 0; i < n; i++) { const R = r * (1 - i / n), f = g.createLinearGradient(x - R, y - R, x + R, y + R); f.addColorStop(0, a); f.addColorStop(1, b); g.fillStyle = f; g.beginPath(); g.arc(x + i * r * .035, y + i * r * .03, R, 0, TAU); g.fill(); } };
+const rings = (g, x, y, r, col, n = 5) => { g.save(); g.strokeStyle = col; g.lineWidth = r / n * .42; for (let i = 0; i < n; i++) { g.beginPath(); g.arc(x, y, r * (1 - i / n), 0, TAU); g.stroke(); } g.restore(); };
+const EMBER = ['#2A0606', '#7A1512', '#D8382F', '#FF8A1F', '#FFD36B', '#FFF4D0'], SUNNY = ['#FFF4D0', '#FFD36B', '#FF8A1F', '#D8382F'];
 const heartPts = (x, y, s, n = 24) => Array.from({ length: n }, (_, i) => { const t = i / n * TAU; return [x + s * 16 * Math.sin(t) ** 3 / 16, y - s * (13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t)) / 16]; });
 
 /* ---- each slide's collage. Coordinates: 100 wide, H tall. back = behind, front = nearer ---- */
 const SCENES = {
+  emberA: { back(g, H) { rings(g, 92, 26, 62, '#8C1D1A'); burst(g, 98, 10, 34, 16, SUNNY); mosaic(g, -4, H - 24, 30, 30, ['#F5B84D', '#FF8A1F', '#D8382F'], 3, 't'); },
+    front(g, H) { tube(g, [[58, H + 6], [70, H - 6], [86, H - 2], [98, H - 14], [112, H - 8]], 7, EMBER); } },
+  emberB: { back(g, H) { rings(g, 96, 18, 66, '#EBA338'); discs(g, 100, 6, 24, '#D8382F', '#7A1512'); block(g, -5, H - 12, 34, 20, ['#A52824', '#FF8A1F'], 0); },
+    front(g, H) { tube(g, [[112, 34], [98, 28], [100, 42], [90, 48], [112, 60]], 6, EMBER); pixel(g, [[-4, H - 26], [5, H - 22], [2, H - 14], [12, H - 10]], 2.2, '#A52824'); } },
+  emberD: { back(g, H) { rings(g, 92, 26, 62, '#8C1D1A'); burst(g, 98, 10, 34, 16, SUNNY); }, front(g, H) { tube(g, [[62, H + 6], [74, H - 4], [88, H], [98, H - 9], [112, H - 5]], 6, EMBER); } },
+  emberC: { back(g, H) { rings(g, 90, 14, 64, '#331413'); block(g, 84, -5, 24, 26, ['#D8382F', '#FF8A1F', '#F5B84D'], 1.2); mosaic(g, 70, H - 18, 36, 24, ['#D8382F', '#FF8A1F', '#F5B84D'], 3, 't'); },
+    front(g, H) { chrome(g, [[70, -4], [80, 8], [92, 4], [92, 18], [108, 24]], 3.2); } },
   hello: { back(g, H) { block(g, -5, -5, 34, 40, ['#FF3B8D', '#FF9A2B', '#F4FF52', '#54C8FF']); burst(g, 100, H * .44, 46, 16); mosaic(g, 62, H - 34, 42, 40, ['#7A1FC4', '#2B1BE0', '#2FA4FF', '#3FE08A'], 3, 't'); },
     front(g, H) { tube(g, [[-12, H * .62], [14, H * .5], [22, H * .68], [2, H * .82], [30, H * .94], [70, H * .88], [112, H + 6]], 13); pixel(g, [[62, -4], [74, 9], [90, 4], [96, 17], [84, 25], [104, 34]], 2.6, '#F4FF52'); chrome(g, [[4, 20], [20, 8], [31, 17], [18, 27], [-6, 26]], 2.6); ball(g, 88, H * .74, 4); } },
   numbers: { back(g, H) { discs(g, 98, 22, 42, '#8A2BE2', '#2A0660'); mosaic(g, -4, H - 46, 40, 52, ['#FF3B8D', '#FF8A1F', '#F4FF52'], 3, 't'); },

@@ -8,7 +8,7 @@
           folder called clips next to index.html). "" means no clip yet.
    img:   a picture, e.g. "images/media.jpg". Square works best.
    ask:   the question or prompt shown on that slide.
-   The story runs in two parts: seven quick questions first, then twelve
+   The story runs in two parts: twelve quick questions first, then twenty-one
    screens that use the answers, ending on the member's own card.
    Easiest swap: replace a file in images/ or clips/ with the real one
    and keep the same file name. Nothing here needs to change.
@@ -26,7 +26,10 @@ window.WRAP = {
     night:   "#0F0620",
     lemon:   "#F4FF52",
     royal:   "#3B2BFF",
-    white:   "#FFFFFF"
+    white:   "#FFFFFF",
+    brick:   "#A52824",   // these three colour the questions and answers about the messages
+    amber:   "#F5B84D",
+    cocoa:   "#1C0A0A"
   },
 
   opener: {
@@ -38,7 +41,7 @@ window.WRAP = {
   },
 
   /* the made-up member behind the "skip the questions" link: option numbers count from 0 */
-  sample: { name: "Tolu", services: 44, where: 1, word: 2, without: 3, saying: 2, relive: 3 },
+  sample: { name: "Tolu", services: 44, where: 1, word: 2, without: 3, saying: 2, relive: 3, guess: 180, turned: 1, grew: 0, pass: 3, how: 0 },
 
   sundays: {
     title:  "How many Sundays did you make it?",
@@ -104,6 +107,34 @@ window.WRAP = {
 
   saying: { title: "Which saying lives in your head?" },    // the options are the sayings further down
   relive: { title: "Pick the moment you'd relive." },       // the options are the events further down
+
+  /* the questions about the broadcasts, meetings and messages. grew is answered from the series further down, pass from the themes */
+  guess: {
+    title:  "Roughly how many times did we go live this year?",
+    max:    300,                      // the highest number on the slider
+    unit:   "broadcasts, roughly",
+    start:  "Slide to your guess",    // shown until they choose
+    done:   "Hold that thought. We'll come back to it.",
+    button: "That's my guess"
+  },
+  turned: {
+    title: "Which series, meeting or conference caused you to majorly turn and change inwardly this year?",
+    options: ["Apostolic Prophetic Conclave", "Family ForeverONE'26", "SMFLX Campmeeting", "WOTH Camp Meeting", "The Worship Way", "The Tabernacle of David", "The Great Harvest"],
+    own:   "Or type another one"
+  },
+  grew: {
+    title: "What series or message in 2026 is accountable for your level of growth today?",
+    own:   "Or type the message"
+  },
+  pass: {
+    title: "Which one 2026 message must more people hear in 2027?",
+    own:   "Or type the message"
+  },
+  how: {
+    title:   "And how will you get it to them?",
+    options: ["Send them the link", "Post it on my status", "Listen to it with a friend", "Play it at home", "Tell it in my own words"],
+    own:     "Or type your own way"
+  },
 
   personas: {         // worked out from the three questions above
     mine:   "you are",                   // after their name
@@ -192,6 +223,105 @@ window.WRAP = {
     on:     "NEPA has brought light",
     end:    "Remember the new generator Daddy spoke about? Let's sow towards it.",
     give:   ""          // how to give, e.g. the account name and number. "" shows nothing
+  },
+
+  /* the answers to the four message questions */
+  count: {
+    n:     192,        // live broadcasts on YouTube this year. If it is "", the screen shows only the member's guess
+    title: "We kept the word on air",
+    unit:  "live broadcasts this year",
+    wait:  "That's your guess. The real count is on its way.",
+    rows:  [{ n: "626", label: "hours on air" }, { n: "197K", label: "views on YouTube" }]
+  },
+  themes: {
+    title: "The themes that held the most Sundays",
+    note:  "",
+    mine:  "Your pick",
+    line:  "Counted by Sundays that carried the theme in the broadcast title.",
+    list: [            // n: how many Sundays
+      { n: 7, name: "The Tabernacle of David",   line: "A people who worship in spirit and truth. October and November." },
+      { n: 6, name: "The Whole Duty of Man",     line: "My Father's business, and the heavenly vision. May to August." },
+      { n: 5, name: "Awake in His Likeness",     line: "The theme that opened the year. January and February." },
+      { n: 4, name: "Ascending Higher",          line: "The climb through Easter. March and April." },
+      { n: 3, name: "Appearing of Jesus Christ", line: "September, after the Conclave." }
+    ]
+  },
+  series: {
+    title: "The series we sat with longest",
+    note:  "",
+    mine:  "Your pick",
+    line:  "Messages in each YouTube playlist.",
+    list: [            // n: how many messages
+      { n: 15, name: "The Great Harvest",               line: "The Church and the household of faith" },
+      { n: 11, name: "Full of the Holy Ghost and Fire", line: "Spirit, mind, emotions and body" },
+      { n: 9,  name: "Living the Miraculous",           line: "Abounding in grace, faith and love" },
+      { n: 7,  name: "Vision of the Harvest",           line: "Reaching the unsaved in the latter times" },
+      { n: 5,  name: "A Call to Discipleship",          line: "Raising God's own kind" }
+    ]
+  },
+  /* pick: the wording of the matching answer in "turned", when it is not the same as the name */
+  meet1: {
+    title: "Major meetings, Jan to July",
+    mine:  "Your pick",
+    list: [
+      { when: "5–31 Jan", name: "Fasting and Prayer Call Up",       line: "A month of early morning devotion" },
+      { when: "5–30 Jan", name: "Visions of God",                   line: "20 weekday unveilings of God's heart" },
+      { when: "15 Feb",   name: "Abba Father's Blessing",           line: "Held again on 29 March and 15 November" },
+      { when: "28 Feb",   name: "Marriageable Singles' Ingathering", line: "Seven and a half hours together" },
+      { when: "5 Apr",    name: "Easter Special Service",           line: "Ascending unto God and Father" },
+      { when: "3 May",    name: "WOTH Camp Meeting finale",         line: "My Father's Business: Whole Duty of Man", pick: "WOTH Camp Meeting" },
+      { when: "21 Jun",   name: "Celebrating Fathers",              line: "With a Lively Men evening exclusive" },
+      { when: "19 Jul",   name: "RKO's Diamond Jubilee",            line: "Rev. Kayode Oyegoke at 60" }
+    ]
+  },
+  meet2: {
+    title: "Major meetings, Aug to Dec",
+    mine:  "Your pick",
+    list: [
+      { when: "Aug",       name: "BECON'26 season",              line: "Special midweek services before and after" },
+      { when: "2–4 Sep",   name: "Apostolic Prophetic Conclave", line: "Pst. Tosin Gabriel on day one" },
+      { when: "21–25 Oct", name: "Family ForeverONE'26",         line: "Together: Covenant Bond of One" },
+      { when: "31 Oct",    name: "Bridal Grooming and Blessings", line: "The most watched stream of the year" },
+      { when: "5 Dec",     name: "The Worship Way",              line: "Jesus, the Refiner" },
+      { when: "13 Dec",    name: "Grand Year-End Thanksgiving",  line: "More than seven hours of thanks" },
+      { when: "24 Dec",    name: "Christmas Carol Special",      line: "Followed by a Christmas Day broadcast" },
+      { when: "28–30 Dec", name: "TEKOA'26 Prophetic Ingathering", line: "The House of David" }
+    ]
+  },
+  streams: {
+    title: "The streams everyone showed up for",
+    list: [            // n: views on YouTube
+      { n: "6.1K", name: "Bridal Grooming and Blessings",         line: "31 October" },
+      { n: "4.5K", name: "RKO's Diamond Jubilee",                 line: "19 July" },
+      { n: "4.2K", name: "Grand Year-End Thanksgiving",           line: "13 December" },
+      { n: "3.9K", name: "Apostolic Prophetic Conclave, day one", line: "2 September" },
+      { n: "3.9K", name: "Family ForeverONE'26, day two",         line: "22 October" }
+    ],
+    long: { label: "Longest stream", n: "11 hrs 51 mins", line: "RKO's Diamond Jubilee, 19 July" }
+  },
+  kept: {
+    title: "What the word kept saying",
+    list: [
+      { name: "Know your redemption",   line: "Salvation is more than escaping hell. It frees you, restores fellowship and sets you up to grow." },
+      { name: "Grow after new birth",   line: "Being born again starts the harvest. God is still working on the field." },
+      { name: "Find your true purpose", line: "God wants people who hold the truth and carry light in a dark world." },
+      { name: "Turn truth into wisdom", line: "Knowledge has to become the way you live, judge and respond." },
+      { name: "Guard your gates",       line: "What you keep seeing and hearing shapes what you want and believe." }
+    ]
+  },
+  emphasis: {
+    top:   "The number one emphasis",
+    title: "The Tabernacle of David",
+    img:   "images/still-thompson.jpg",
+    line:  "Pst. Thompson Ehima taught David's tent as God's pattern for the last-days church: people from every background who come to God Himself.",
+    list:  ["David kept only the Ark in his tent, and came before it daily.", "God builds with outsiders, the distressed and the discontented.", "Worship goes further than singing. It asks for reverence and hunger."],
+    verses: "Amos 9:11 · Acts 15:16 · John 4:23"
+  },
+  growth: {
+    title:  "Look what the word did in you",
+    turned: "What turned you",
+    grew:   "What grew you",
+    pass:   "What you're taking to 2027"
   },
 
   card: {
