@@ -93,8 +93,10 @@ const SCENES = {
   yours: { back(g, H) { discs(g, 88, 36, 40, '#FF9A2B', '#FF3B8D'); },
     front(g, H) { tube(g, [[40, H + 8], [54, H - 5], [72, H - 2], [86, H - 9], [112, H - 4]], 7); } },
   closer: { back() {}, front(g, H) { tube(g, [[-12, H * .3], [10, H * .22], [6, H * .1], [30, 4], [60, -6]], 11); pixel(g, [[104, 22], [90, 30], [98, 40], [86, 48], [106, 56]], 2.4, '#F4FF52'); tube(g, [[70, H + 8], [84, H - 8], [100, H - 4], [112, H - 22]], 10, FIRE); } },
-  cta: { back(g, H) { block(g, 64, -5, 42, 60, ['#FF8A1F', '#FF3B8D', '#7A1FC4', '#54C8FF'], 1.3); burst(g, 78, 34, 44, 18, ['#FFFFFF', '#F4FF52', '#FF8A1F', '#7414D8']); },
-    front(g, H) { tube(g, heartPts(76, 34, 19), 9, IRIS, true); pixel(g, flower(97, H * .4, 13, 6), 2.2, '#3B2BFF', true); chrome(g, [[-6, 34], [12, 24], [24, 34], [14, 46], [34, 52], [48, 40]], 3); tube(g, [[-10, H - 6], [16, H - 3], [40, H + 8]], 9, FIRE); } }
+  cta: { back(g, H) { rings(g, 50, H * .5, 74, '#FF9CC4', 6); block(g, 74, -5, 32, 22, ['#FF8A1F', '#FF3B8D', '#7A1FC4'], 1.3); mosaic(g, -4, H - 20, 30, 26, ['#F4FF52', '#FF9A2B', '#FF3B8D'], 3, 't'); },
+    front(g, H) { tube(g, heartPts(93, 13, 9), 4.4, IRIS, true); pixel(g, heartPts(5, H * .36, 7), 1.8, '#E0112B', true); tube(g, heartPts(97, H * .68, 6), 3, FIRE, true); } },
+  loved: { back(g, H) { block(g, 80, -5, 26, 18, ['#FF3B8D', '#FF9A2B', '#F4FF52'], 1.2); mosaic(g, 66, H - 16, 40, 22, ['#FF3B8D', '#FF8A1F', '#F4FF52'], 3, 't'); },
+    front(g, H) { tube(g, heartPts(94, 13, 10), 5, IRIS, true); tube(g, [[-10, H - 4], [10, H - 8], [30, H + 6]], 7, FIRE); } }
 };
 
 /* ---- persona portraits, 300 by 300 ---- */

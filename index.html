@@ -293,13 +293,47 @@ h2,.big{font:900 calc(var(--u)*8)/1.02 Figtree,sans-serif;letter-spacing:-.045em
 #wall div{display:flex;flex-direction:column}#wall img{width:100%;aspect-ratio:.8;object-fit:cover;border-radius:calc(var(--u)*4);margin-bottom:calc(var(--u)*2)}
 .on #wall div{animation:climb 34s linear infinite}.on #wall div:nth-child(2){animation-direction:reverse}@keyframes climb{to{transform:translateY(-50%)}}
 #wall::after{content:"";position:absolute;inset:0;background:linear-gradient(#0F062099,#0F062000 12%,#0F062000 40%,#0F0620e6 66%,#0F0620)}
-#closer .big{font-size:calc(var(--u)*14);line-height:.94}#closer .lead,#cta .lead{font-size:calc(var(--u)*5);font-weight:800;letter-spacing:-.02em}
+#closer .big{font-size:calc(var(--u)*14);line-height:.94}#closer .lead,#loved .lead{font-size:calc(var(--u)*5);font-weight:800;letter-spacing:-.02em}
 #closer .main{justify-content:flex-end;padding-bottom:calc(var(--u)*4)}
-#cta .main{justify-content:flex-end;gap:calc(var(--u)*5.5)}#cta .big{font-size:calc(var(--u)*11.4)}
-#tags{display:flex;flex-wrap:wrap;gap:6px}
-#tags button{background:var(--ink);color:#fff;border-radius:18px;min-height:36px;padding:0 14px;font-weight:800;font-size:14px}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:8px}.two .btn{padding:0 8px;font-size:15px}
-#cta .wide{grid-column:1/-1}
+
+/* the names, inside a heart */
+#cta .ask{margin-top:calc(var(--u)*2.6)}#cta h2{font-size:calc(var(--u)*10.4)}
+#heart{position:relative;flex:1;min-height:0;display:grid;place-items:center}
+#heart svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 calc(var(--u)*2) calc(var(--u)*3) #a3062f55)}
+.on #heart svg{animation:beat 2.4s 1s ease-in-out infinite}#heart.pop{animation:snap .4s cubic-bezier(.2,1.4,.4,1)}
+#tags{position:relative;display:flex;flex-direction:column;align-items:center;margin-top:calc(var(--u)*-7);color:#fff}
+#tags button{display:flex;align-items:center;font-weight:900;line-height:1.08;letter-spacing:-.045em;white-space:pre;text-align:center;animation:rise .4s both}
+#tags button:first-child{color:var(--lemon)}#tags button:nth-child(n+3){color:#FFD9E6}
+#tags button{min-height:28px}#tags i{display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:#7d0322;color:#fff;font:800 14px/1 Figtree,sans-serif;letter-spacing:0;margin-left:8px}
+#tags p{font-weight:900;font-size:calc(var(--u)*8);line-height:1;letter-spacing:-.04em;text-align:center;width:calc(var(--u)*44);text-wrap:balance}
+#cta .stack{gap:10px}
+/* the names in the spotlight */
+#beam{position:absolute;inset:0;z-index:-1;background:radial-gradient(60% 34% at 50% 52%,#FF5FA2aa,#FF5FA200)}
+#beam::before{content:"";position:absolute;inset:-6% -20% 14%;background:linear-gradient(#ffffff70,#ffffff14 85%,#fff0);clip-path:polygon(47% 0,53% 0,88% 100%,12% 100%);filter:blur(14px)}
+.on #beam::before{animation:sway 7s ease-in-out infinite alternate;transform-origin:50% 0}@keyframes sway{from{transform:rotate(-5deg)}to{transform:rotate(5deg)}}
+#confetti{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:-1}
+#confetti i{position:absolute;top:-24px;animation:fall 4s linear infinite both}@keyframes fall{from{transform:none}to{transform:translate(var(--x),110cqh) rotate(var(--t)) rotateX(var(--t))}}
+#names{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;margin:0 calc(var(--u)*-3)}
+#names p{font-weight:900;line-height:1.08;letter-spacing:-.05em;white-space:pre}
+#names p:nth-child(1){color:var(--lemon)}#names p:nth-child(2){color:var(--pink)}#names p:nth-child(3){color:#fff}#names p:nth-child(4){color:var(--mint)}#names p:nth-child(5){color:#FF9A2B}#names p:nth-child(6){color:var(--lilac)}
+#loved h2{font-size:calc(var(--u)*10.4);max-width:86%}#from{text-align:center}
+#closer .foot a,#closer .foot button{display:grid;place-items:center;height:100%;color:#fff;font-weight:800;font-size:min(14px,3.5cqw);text-decoration:none;white-space:nowrap}#closer .foot{gap:12px}#closer .foot a{margin-left:auto}#closer .foot span{flex:none}
+
+/* one rule for every screen: the title starts at the same height, and always comes first */
+.s{--top:calc(var(--u)*7)}
+@container (max-height:660px){.s{--top:calc(var(--u)*2.5)}}
+.s:not(#closer) .main,#teams .hd{padding-top:var(--top)!important;justify-content:flex-start}
+.s h2,#hello .big{line-height:1!important;margin-top:-.15em!important}
+.ttl{align-items:flex-start!important}
+#cover .main{justify-content:space-between;padding-bottom:calc(var(--u)*6)}
+#pname{min-height:2em!important;align-items:start!important}#ptitle{margin-top:calc(var(--u)*1.5)}#persona .main{justify-content:space-between!important;padding-bottom:calc(var(--u)*3)}
+#emphasis h2+.ask{margin-top:calc(var(--u)*2.4)}
+#count .band{margin-top:0!important}
+.dates{gap:calc(var(--u)*4)!important;padding-bottom:calc(var(--u)*2)}#meet1 li>div{padding-block:calc(var(--u)*.9)}#bloopers .main{justify-content:space-between!important}
+.barlist ol,.dates ol,#streams ol,#kept ol{flex:1;justify-content:space-between}
+#top1 img{left:calc(var(--u)*-8);right:auto!important;width:calc(100% + var(--u)*16)!important;border-radius:0!important}
+#calendar h2{max-width:none!important}#calendar .rank strong{font-size:calc(var(--u)*5.8);margin:0}
 
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>

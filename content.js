@@ -8,7 +8,7 @@
           folder called clips next to index.html). "" means no clip yet.
    img:   a picture, e.g. "images/media.jpg". Square works best.
    ask:   the question or prompt shown on that slide.
-   The story runs in two parts: twelve quick questions first, then twenty-one
+   The story runs in two parts: twelve quick questions first, then twenty-two
    screens that use the answers, ending on the member's own card.
    Easiest swap: replace a file in images/ or clips/ with the real one
    and keep the same file name. Nothing here needs to change.
@@ -41,7 +41,7 @@ window.WRAP = {
   },
 
   /* the made-up member behind the "skip the questions" link: option numbers count from 0 */
-  sample: { name: "Tolu", services: 44, where: 1, word: 2, without: 3, saying: 2, relive: 3, guess: 180, turned: 1, grew: 0, pass: 3, how: 0 },
+  sample: { name: "Tolu", services: 44, where: 1, word: 2, without: 3, saying: 2, relive: 3, guess: 180, turned: 1, grew: 0, pass: 3, how: 0, tags: ["Temi", "Ayo", "Choir people"] },
 
   sundays: {
     title:  "How many Sundays did you make it?",
@@ -152,8 +152,8 @@ window.WRAP = {
   },
 
   personas: {         // worked out from the three questions above
-    mine:   "you are",                   // after their name
-    others: "You definitely know",       // when they tap another face
+    mine:   "that's you!",               // under the persona, after their name
+    others: "You definitely know this one",   // when they tap another face
     /* img: the photo on this screen.  face: the drawing used on the member's card until they add their own photo */
     list: [
       { face: "worship", img: "images/p-worship.jpg", name: "The Front Row Worshipper", line: "Eyes closed, hand up, from first song to last." },
@@ -169,7 +169,7 @@ window.WRAP = {
     note:  "",
     /* still: the picture shown while the video loads.   pos: which part of the video shows, "0%" is the top and "100%" the bottom.   silent: true means the video has no sound */
     list: [
-      { name: "The most powerful service", clip: "clips/worship-s.mp4", still: "images/still-worship.jpg" },
+      { name: "The most powerful service", clip: "clips/powerful-s.mp4", still: "images/still-powerful.jpg", pos: "50%", silent: true },
       { name: "The best line from Pst Modupeola Thompson-Ehima", clip: "clips/bestline-s.mp4", still: "images/still-bestline.jpg", pos: "10%" },
       { name: "The message we kept replaying, by Pst. Thompson Ehima", clip: "clips/thompson-s.mp4", still: "images/still-thompson.jpg", pos: "52%" },
       { name: "The ministration that had everybody shouting", clip: "clips/rejoice-s.mp4", still: "images/still-rejoice.jpg" },
@@ -193,12 +193,12 @@ window.WRAP = {
     note:  "Some pictures are stand-ins",
     ask:   "Yours is sealed. Tap any others you'd go back to.",
     list: [
-      { img: "images/january.jpg", name: "January Fasting",              line: "We were hungry, but God fed us." },
-      { img: "images/friends.jpg", name: "MSI Meetings",                 line: "\"Just a short meeting,\" they said." },
-      { img: "images/listening.jpg", name: "Apostolic Prophetic Conclave", card: "Apostolic Conclave", line: "Notebooks full. Phones on 2%." },
-      { img: "images/smflx.jpg", name: "SMFLX Campmeeting",            line: "Slept little. Prayed plenty." },
-      { img: "images/foreverone.jpg", name: "Family ForeverOne",            line: "Came as members, took photos like cousins." },
-      { img: "images/worshipway26.jpg", name: "Worship Way",                  line: "Nobody needed their voice on Monday anyway." }
+      { img: "images/january.jpg", name: "January Fasting" },
+      { img: "images/friends.jpg", name: "MSI Meetings" },
+      { img: "images/listening.jpg", name: "Apostolic Prophetic Conclave", card: "Apostolic Conclave" },
+      { img: "images/smflx.jpg", name: "SMFLX Campmeeting" },
+      { img: "images/foreverone.jpg", name: "Family ForeverOne" },
+      { img: "images/worshipway26.jpg", name: "Worship Way" }
     ]
   },
 
@@ -357,11 +357,20 @@ window.WRAP = {
     line: "Thank you, Tribe. See you in 2027."
   },
 
+  /* the names screen, then the spotlight on those names */
   cta: {
-    big:     "Tag someone who made your LoveSeal year.",
-    line:    "Share to your story if you were there.",
-    ask:     "Who made your year?",
+    title:   "Tag someone who made your LoveSeal year.",
+    line:    "The ones who prayed with you, saved you a seat and called to check on you.",
+    empty:   "Their names go here",
+    ask:     "Type a name",
+    full:    "Full! Tap × to swap",   // after six names
+    button:  "Celebrate them",
     sendTo:  "",   // media team WhatsApp number, digits only with country code, e.g. "2348012345678". "" lets people pick a chat.
     caption: "We didn't just go to church this year. We lived it. This one is for you, because you made my LoveSeal year. #LoveSealWrapped"
+  },
+  loved: {
+    title: "My year was sweeter because of you.",
+    all:   ["The whole", "LoveSeal", "Tribe"],   // when no name was added
+    from:  "With love,"                  // the member's name follows
   }
 };

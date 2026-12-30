@@ -48,7 +48,7 @@ const ribbon = (g, pts, words, L) => {
   }
 };
 
-const draw = async ({ look, photo, blocks, spare, year, tagline }) => {
+const draw = async ({ look, photo, blocks, love = [], spare, year, tagline }) => {
   try { await Promise.all(['900', '800', '700'].map(w => document.fonts.load(`${w} 60px Figtree`))); } catch {}
   const L = LOOKS[look] || LOOKS[0], head = L.head || L.pop, c = document.createElement('canvas'); c.width = 1080; c.height = 1920;
   const g = c.getContext('2d'), pic = await load(photo);
@@ -60,7 +60,7 @@ const draw = async ({ look, photo, blocks, spare, year, tagline }) => {
   /* type: small loud heading, pale answer, and plenty of air */
   const set = (size, weight) => { g.font = `${weight} ${size}px Figtree,system-ui,sans-serif`; g.letterSpacing = `${-size * .03}px`; };
   const clip = (s, w) => { s = String(s); if (g.measureText(s).width <= w) return s; while (s && g.measureText(s + '…').width > w) s = s.slice(0, -1); return s.trimEnd() + '…'; };
-  const wrap = (s, w) => { const o = ['']; for (const t of String(s).split(/\s+/)) { const n = (o.at(-1) + ' ' + t).trim(); if (g.measureText(n).width <= w || !o.at(-1)) o[o.length - 1] = n; else o.push(t); } return o; };
+  const wrap = (s, w) => { const o = ['']; for (const t of String(s).split(/[ \n]+/)) { const n = (o.at(-1) + ' ' + t).trim(); if (g.measureText(n).width <= w || !o.at(-1)) o[o.length - 1] = n; else o.push(t); } return o; };
   /* the biggest size that fits: on one line down to `one`, then on up to `max` lines */
   const fit = (s, w, big, one, small, max) => {
     for (let z = big; z >= one; z -= 2) { set(z, 800); if (g.measureText(s).width <= w) return { z, l: [String(s)] }; }
@@ -73,7 +73,7 @@ const draw = async ({ look, photo, blocks, spare, year, tagline }) => {
   g.textBaseline = 'alphabetic'; g.textAlign = 'left';
   if (!on.length) { g.fillStyle = L.text; const f = fit(tagline, 930, 130, 130, 90, 4); set(f.z, 800); f.l.forEach((t, i) => g.fillText(t, X[0], 1190 + i * f.z)); }
   const rows = on.length > 1 ? [on.slice(0, 2), on.slice(2)] : [on];
-  let y = 1100;
+  const kin = love.length > 0; let y = kin ? 1030 : 1100;   // names of the people who made their year need a third row
   for (const r of rows) {
     const w = r.length === 1 ? 930 : 446; let low = 0;
     let lz = 44; for (; lz > 38; lz--) { set(lz, 700); if (r.every(b => !b.items || b.items.slice(0, 5).every(t => g.measureText(t).width <= w - 72))) break; }   // both lists share one size
@@ -82,7 +82,15 @@ const draw = async ({ look, photo, blocks, spare, year, tagline }) => {
       if (b.items) { const it = b.items.slice(0, 5); it.forEach((t, k) => { set(lz, 700); g.fillText('#' + (k + 1), X[i], y + 80 + k * 57); g.fillText(clip(t, w - 72), X[i] + 72, y + 80 + k * 57); }); low = Math.max(low, 80 + (it.length - 1) * 57); }
       else { const f = fit(b.value, w, 88, 62, 40, 2); set(f.z, 800); f.l.forEach((t, k) => g.fillText(clip(t, w), X[i], y + 30 + Math.max(58, f.z * .84) + k * f.z * 1.04)); low = Math.max(low, 100 + (f.l.length - 1) * f.z * 1.04); }
     });
-    y += Math.max(low + 118, 250);
+    y += kin ? Math.max(low + 88, 218) : Math.max(low + 118, 250);
+  }
+  if (kin) {
+    y = Math.min(y, 1640); const room = 1742 - y;
+    g.save(); g.translate(X[0], y - 35); g.scale(1.05, 1.05); g.fillStyle = head; g.fill(new Path2D('M20 33C-6 14 4 2 12 3c5 0 7 4 8 7 1-3 3-7 8-7 8-1 18 11-8 30Z')); g.restore();
+    set(44, 700); g.fillStyle = head; g.fillText('Made My Year', X[0] + 56, y);
+    love = love.map(t => t.replace(/\s+/g, '\u00a0')); let list = [...love]; const say = () => list.length < 2 ? list.join('') : list.slice(0, -1).join(', ') + ' &\u00a0' + list.at(-1), most = room > 200 ? 2 : 1;
+    let f; for (let n = love.length; n > 0; n--) { list = n < love.length ? [...love.slice(0, n), `${love.length - n}\u00a0more`] : [...love]; f = fit(say(), 934, 104, 64, 44, most); if (f.l.every(t => g.measureText(t).width <= 940)) break; }
+    set(f.z, 800); g.fillStyle = L.text; f.l.forEach((t, k) => g.fillText(clip(t, 940), X[0], y + 22 + f.z * .84 + k * f.z * 1.02));
   }
 
   /* the LoveSeal logo on a white disc */

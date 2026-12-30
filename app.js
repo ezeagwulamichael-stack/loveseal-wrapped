@@ -23,7 +23,7 @@ const flip = (k, v) => set(k, A[k].includes(v) ? A[k].filter(x => x !== v) : [..
 const name = () => A.name || 'Friend';
 let photo = '';   // the member's own picture, never stored or sent
 
-/* ---------- slides: twelve questions, then twenty-one screens ---------- */
+/* ---------- slides: twelve questions, then twenty-two screens ---------- */
 const foot = note => `<div class="foot"><span>${SEAL}LoveSeal</span>${note ? `<span>${esc(note)}</span>` : ''}</div>`;
 const li = (list, f) => list.map((x, i) => `<li class="in" style="--i:${i + 1}">${f(x, i)}</li>`).join('');
 const BANDS = [['#FF5FA2', '#120718'], ['#3B2BFF', '#fff'], ['#F4FF52', '#120718'], ['#EF6650', '#120718'], ['#B3ADFF', '#120718']];
@@ -73,9 +73,9 @@ const slides = [
     <p class="lead in" style="--i:4">${esc(W.cover.line)}</p><p class="hintp in" style="--i:5">${esc(W.cover.hint)}</p></div>${foot('')}` },
 
   { id: 'count', bg: 'amber', fg: 'night', warm: true, art: 'emberB', html: `
-    <div class="main"><img class="band in" src="${esc(pic(W.count.img))}" alt=""><h2 class="in">${esc(W.count.title)}</h2><div id="total" class="in" style="--i:1"></div><div class="in" style="--i:2"><p class="lead"></p><p class="ask"></p></div>
+    <div class="main"><h2 class="in">${esc(W.count.title)}</h2><img class="band in" src="${esc(pic(W.count.img))}" alt=""><div id="total" class="in" style="--i:1"></div><div class="in" style="--i:2"><p class="lead"></p><p class="ask"></p></div>
     <ul class="in" style="--i:3">${W.count.rows.map(x => `<li><b>${esc(x.n)}</b>${esc(x.label)}</li>`).join('')}</ul></div>${foot('')}` },
-  dates('meet1', 'brick', 'white', 'emberA'),
+  dates('meet1', 'brick', 'white', 'emberD'),
   dates('meet2', 'cocoa', 'white', 'emberC'),
   { id: 'streams', bg: 'amber', fg: 'night', warm: true, art: 'emberB', html: `
     <div class="main">${title(W.streams)}<ol>${li(W.streams.list, x => `<div><b>${esc(x.n)}</b><p><strong>${esc(x.name)}</strong>${esc(x.line)}</p></div>`)}</ol>
@@ -85,7 +85,7 @@ const slides = [
     <div class="main">${title(W.kept)}<ol>${li(W.kept.list, x => `<strong>${esc(x.name)}</strong><p>${esc(x.line)}</p>`)}</ol></div>${foot('')}` },
   bars('themes', 'cocoa', 'white', 'emberC'),
   { id: 'emphasis', bg: 'brick', fg: 'white', warm: true, art: 'emberD', html: `
-    <div class="main"><p class="ask in">${esc(W.emphasis.top)}</p><h2 class="in" style="--i:1">${esc(W.emphasis.title)}</h2><img class="in" style="--i:2" src="${esc(pic(W.emphasis.img))}" alt="Pst. Thompson Ehima preaching"><p class="say2 in" style="--i:3">${esc(W.emphasis.line)}</p>
+    <div class="main"><div><h2 class="in">${esc(W.emphasis.title)}</h2><p class="ask in" style="--i:1">${esc(W.emphasis.top)}</p></div><img class="in" style="--i:2" src="${esc(pic(W.emphasis.img))}" alt="Pst. Thompson Ehima preaching"><p class="say2 in" style="--i:3">${esc(W.emphasis.line)}</p>
     <ol>${li(W.emphasis.list, (x, i) => `<b>${i + 1}</b><span>${esc(x)}</span>`)}</ol><p class="ask in" style="--i:7">${esc(W.emphasis.verses)}</p></div>${foot('')}` },
 
   { id: 'growth', bg: 'amber', fg: 'night', warm: true, art: 'emberB', html: `
@@ -96,7 +96,7 @@ const slides = [
     <ul class="rows">${li(W.numbers.list.slice(1).filter(x => x.n !== '' && x.n != null), x => `<span>${esc(x.label)}</span><b data-n="${esc(x.n)}">${esc(x.n)}</b>`)}</ul></div>${foot(W.numbers.note)}` },
 
   { id: 'persona', bg: 'mint', fg: 'night', html: `
-    <div class="main"><p class="ask" id="ptitle"></p><h2 id="pname"></h2><div id="hero" class="in" style="--i:1"><img alt=""><span id="stamp">${SEAL}</span></div><p id="pline"></p>
+    <div class="main"><div><h2 id="pname"></h2><p class="ask" id="ptitle"></p></div><div id="hero" class="in" style="--i:1"><img alt=""><span id="stamp">${SEAL}</span></div><p id="pline"></p>
     <div id="faces">${W.personas.list.map((x, i) => `<button data-p="${i}" aria-label="${esc(x.name)}"><img src="${esc(pic(x.img || 'art:' + x.face))}" alt=""></button>`).join('')}</div></div>${foot('')}` },
 
   { id: 'moments', bg: 'night', fg: 'white', html: `
@@ -107,7 +107,7 @@ const slides = [
     <div class="main"><h2 class="in">${esc(W.sayings.title)}</h2><ol class="rank">${li(W.sayings.list.filter(x => x.text), (x, i) => `<div class="${/h{4}/.test(x.text) ? 'scream' : ''}" data-s="${esc(x.text)}"><span class="no">${i + 1}</span>${x.img ? `<img class="av" src="${esc(pic(x.img))}" alt="">` : ''}<q>${esc(x.text)}<small>${SEAL}${esc(W.sayings.mine)}</small></q></div>`)}</ol></div>${foot(W.sayings.note)}` },
 
   { id: 'calendar', bg: 'lilac', fg: 'night', html: `
-    <div class="main"><div><h2 class="in">${esc(W.calendar.title)}</h2><p class="ask in" style="margin-top:8px">${esc(W.calendar.ask)}</p></div><ol class="rank">${li(W.calendar.list, (x, i) => `<button data-e="${i}"><span class="pic"><img src="${esc(pic(x.img))}" alt=""></span><span class="sm"><strong>${esc(x.name)}</strong>${esc(x.line)}</span><span class="tick">${SEAL}<b></b></span></button>`)}</ol></div>${foot(W.calendar.note)}` },
+    <div class="main"><div><h2 class="in">${esc(W.calendar.title)}</h2><p class="ask in" style="margin-top:8px">${esc(W.calendar.ask)}</p></div><ol class="rank">${li(W.calendar.list, (x, i) => `<button data-e="${i}"><span class="pic"><img src="${esc(pic(x.img))}" alt=""></span><span class="sm"><strong>${esc(x.name)}</strong></span><span class="tick">${SEAL}<b></b></span></button>`)}</ol></div>${foot(W.calendar.note)}` },
 
   { id: 'songs', bg: 'pink', fg: 'night', html: `
     <div class="main"><div id="deck"><h2 class="in">${esc(W.songs.title)}</h2><p class="ask">${esc(W.songs.ask)}</p><div id="disc"><img alt=""></div></div>
@@ -125,6 +125,16 @@ const slides = [
     <div class="row in" style="--i:5">${ART.BLOOP.rug}<p>${esc(W.bloopers.rug)}</p></div>
     <div class="stack in" style="--i:7"><p class="ask">${esc(W.bloopers.end)}</p>${W.bloopers.give ? `<p class="ask">${esc(W.bloopers.give)}</p>` : ''}<button class="btn" id="nepa"></button></div></div>${foot('')}` },
 
+  { id: 'cta', bg: 'pink', fg: 'night', html: `
+    <div class="main"><div><h2 class="in">${esc(W.cta.title)}</h2><p class="ask in" style="--i:1">${esc(W.cta.line)}</p></div>
+    <div id="heart" class="in" style="--i:2"><svg viewBox="0 0 40 36" aria-hidden="true"><defs><linearGradient id="hg" x1="0" y1="0" x2=".7" y2="1"><stop offset="0" stop-color="#FF5A6E"/><stop offset=".5" stop-color="#E0112B"/><stop offset="1" stop-color="#A3062F"/></linearGradient></defs><path fill="url(#hg)" d="M20 35.500C-8 17 .5.500 10.500.500 15.500.500 18.700 3.500 20 7 21.300 3.500 24.500.500 29.500.500 39.500.500 48 17 20 35.500Z"/><path d="M4.600 12.500C4.800 8 7.200 5.200 10.300 4.700" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="1.300" stroke-linecap="round"/></svg><div id="tags"></div></div>
+    <div class="stack in" style="--i:3"><form class="say" id="own-tag"><input aria-label="${esc(W.cta.ask)}" placeholder="${esc(W.cta.ask)}" maxlength="24" autocomplete="off" enterkeyhint="done"><button>Add</button></form><button class="btn" id="cheer">${esc(W.cta.button)}</button></div></div>${foot('')}` },
+
+  { id: 'loved', bg: 'grape', fg: 'white', html: `
+    <div id="beam" aria-hidden="true"></div><div id="confetti" aria-hidden="true"></div>
+    <div class="main"><h2 class="in">${esc(W.loved.title)}</h2><div id="names"></div><p class="lead in" id="from" style="--i:9"></p>
+    <div class="two in" style="--i:10"><button class="btn w" id="copy">Copy a caption</button><button class="btn hi" id="mycard">See my card</button></div></div>${foot('')}` },
+
   { id: 'card', bg: 'royal', fg: 'white', html: `
     <div class="main"><h2 class="in" id="ctitle"></h2><img id="shotcard" alt="Your card is being made">
     <div class="tools in" style="--i:2"><div id="looks">${CARD.LOOKS.map((l, i) => `<button data-l="${i}" aria-label="${l.name}" style="background:linear-gradient(135deg,${l.bg} 34%,${l.band} 34% 67%,${l.pop} 67%)"></button>`).join('')}</div><label class="btn" id="pic"><span></span><input type="file" accept="image/*" aria-label="Add your photo"></label></div>
@@ -133,12 +143,7 @@ const slides = [
 
   { id: 'closer', bg: 'night', fg: 'white', html: `
     <div id="wall" aria-hidden="true">${[0, 1, 2].map(k => { const c = W.closer.wall.filter((_, i) => i % 3 === k).map(x => `<img src="${esc(pic(x))}" alt="">`).join(''); return `<div>${c}${c}</div>`; }).join('')}</div>
-    <div class="main"><p class="big in" style="--i:2">${esc(W.closer.big)}</p><p class="lead in" style="--i:7">${esc(W.closer.line)}</p></div>${foot('')}` },
-
-  { id: 'cta', bg: 'mint', fg: 'night', html: `
-    <div class="main"><p class="big in" style="--i:1">${esc(W.cta.big)}</p><div class="stack in" style="--i:3"><div id="tags"></div><form class="say" id="own-tag"><input aria-label="${esc(W.cta.ask)}" placeholder="${esc(W.cta.ask)}" maxlength="24" autocomplete="off" enterkeyhint="done"><button>Add</button></form></div>
-    <p class="lead in" style="--i:4">${esc(W.cta.line)}</p>
-    <div class="two in" style="--i:5"><button class="btn wide" id="mycard">See my card</button><button class="btn w" id="copy">Copy a caption</button><a class="btn w" id="send" href="#cta" target="_blank" rel="noopener">Send in my answers</a></div><button class="btn in" id="again" style="--i:6;background:none;color:inherit;min-height:44px">Start again</button></div>${foot('')}` }
+    <div class="main"><p class="big in" style="--i:2">${esc(W.closer.big)}</p><p class="lead in" style="--i:7">${esc(W.closer.line)}</p></div><div class="foot"><span>${SEAL}LoveSeal</span><a id="send" href="#closer" target="_blank" rel="noopener">Send in my answers</a><button id="again">Start again</button></div>` }
 ];
 const FIRST = slides.findIndex(s => s.id === 'cover');   // where the questions end and the story starts
 
@@ -183,6 +188,17 @@ const showPersona = i => { who = i; const x = W.personas.list[i], mine = i === p
 const verdict = n => { const p = n / max; return p === 1 ? 'Every single one. Are you the building?' : p > .85 ? 'Your seat knows you by name.' : p > .6 ? 'Consistent! The ushers save you a smile.' : p > .3 ? 'We saw you. We want to see more of you.' : 'Every Sunday counted. Come back soon.'; };
 const song = n => W.songs.list.find(s => s.name === n);
 
+const ruler = document.createElement('canvas').getContext('2d');
+const pile = (names, sizes, wide, tall) => {
+  ruler.font = '900 100px Figtree,system-ui,sans-serif';
+  /* a long name breaks onto two lines at the space nearest its middle */
+  names = names.map(t => { const gaps = [...t.matchAll(/ /g)].map(m => m.index).sort((a, b) => Math.abs(a - t.length / 2) - Math.abs(b - t.length / 2)); return t.length > 13 && gaps.length ? t.slice(0, gaps[0]) + '\n' + t.slice(gaps[0] + 1) : t; });
+  const rows = t => t.split('\n'), z = names.map((t, i) => Math.min(sizes[i] || sizes.at(-1), wide / (Math.max(...rows(t).map(r => ruler.measureText(r).width)) / 100))), k = Math.min(1, tall / z.reduce((a, b, i) => a + b * 1.08 * rows(names[i]).length, 0));
+  return names.map((t, i) => [t, +(z[i] * k).toFixed(2)]);
+};
+/* confetti, only while the names are on screen */
+const confetti = on => { $('#confetti').innerHTML = !on || calm ? '' : Array.from({ length: 70 }, (_, i) => { const r = Math.random, s = 5 + r() * 8; return `<i style="left:${r() * 100}%;width:${s}px;height:${i % 3 ? s * 1.7 : s}px;border-radius:${i % 3 ? 2 : 50}${i % 3 ? 'px' : '%'};background:${['#F4FF52', '#FF5FA2', '#5FD0A5', '#3FE08A', '#FF9A2B', '#B3ADFF'][i % 6]};--x:${r() * 80 - 40}px;--t:${360 + r() * 720}deg;animation-duration:${3 + r() * 3.5}s;animation-delay:${(i < 45 ? r() * 1.4 : r() * 5).toFixed(2)}s"></i>`; }).join(''); };
+
 function paint() {
   $$('.range').forEach(r => { const k = r.dataset.r, n = A[k] ?? 0, t = $(`[data-tally=${k}]`); t.querySelector('output').textContent = n; if (+r.value !== n) r.value = n; r.style.setProperty('--p', n / r.max * 100 + '%'); t.querySelector('b').textContent = k === 'services' ? (n ? verdict(n) : W.sundays.start) : n ? W.guess.done : W.guess.start; });
   $$('[data-own]').forEach(f => { const q = f.dataset.own, i = f.querySelector('input'), mine = A[q] && !W[q].list.some(x => x.text === A[q]); f.classList.toggle('mine', !!mine); if (document.activeElement !== i) i.value = mine ? A[q] : ''; });
@@ -203,7 +219,11 @@ function paint() {
   $$('#bands li').forEach((l, i) => { const on = i === team, sent = A.love.includes(W.teams.list[i].name); l.classList.toggle('open', on); l.classList.toggle('sent', sent); l.querySelector('.name').setAttribute('aria-expanded', on); l.querySelector('.more').inert = !on; l.querySelector('[data-love]').textContent = sent ? 'Love sent ♥' : 'Send love'; });
   $('#bloopers').classList.toggle('out', dark); $('#nepa').textContent = dark ? W.bloopers.on : W.bloopers.off;
   $('#ctitle').textContent = `${name()}, ${W.card.title}`; $('#pic span').textContent = photo ? 'Change photo' : W.card.photo; press('[data-l]', i => i === A.look);
-  $('#tags').innerHTML = A.tags.map((t, i) => `<button data-x="${i}" aria-label="Remove ${esc(t)}">${esc(t)} ×</button>`).join('');
+  /* the first name is the biggest; every name is sized to fit its line, and the whole pile to fit its space */
+  $('#tags').innerHTML = A.tags.length ? pile(A.tags, [15, 10.5, 8.5, 7, 7, 7], 54, 38).map(([t, z], i) => `<button data-x="${i}" aria-label="Remove ${esc(t)}" style="font-size:calc(var(--u)*${z})">${esc(t)}<i>×</i></button>`).join('') : `<p>${esc(W.cta.empty)}</p>`;
+  $('#own-tag input').placeholder = A.tags.length >= 6 ? W.cta.full : W.cta.ask;
+  $('#names').innerHTML = pile(A.tags.length ? A.tags : W.loved.all, [27, 19, 15, 12, 12, 12], 82, 88).map(([t, z], i) => `<p class="in" style="--i:${i * 2 + 3};font-size:calc(var(--u)*${z})">${esc(t)}</p>`).join('');
+  $('#from').textContent = `${W.loved.from} ${name()}`;
 }
 
 /* ---------- moving ---------- */
@@ -221,6 +241,7 @@ const go = i => {
   if (id === 'persona') showPersona(persona());
   if (i === FIRST) { warmUp(0); W.moments.list.forEach(m => { if (m.still) new Image().src = m.still; }); }
   if (id === 'moments') showMoment(0);
+  confetti(id === 'loved');
   if (id === 'card') makeCard();
   scenes(); try { history.replaceState(null, '', '#' + id); } catch {}
 };
@@ -256,7 +277,7 @@ $('#next').onclick = next; $('#prev').onclick = prev; $('#seal').onclick = openS
 /* ---------- the questions ---------- */
 const leaveDemo = () => { if (!demo) return; demo = false; A = { ...BLANK }; };
 $('#letter').onsubmit = e => { e.preventDefault(); const v = $('#who').value.trim(); if (!v) { $('#who').placeholder = "Don't be shy"; $('#who').focus(); return; } leaveDemo(); set('name', v); go(1); };
-$('#skip').onclick = () => { const s = W.sample, t = q => W[q].list[s[q]]?.text || ''; demo = true; photo = ''; A = { ...BLANK, name: s.name, services: s.services, where: t('where'), word: t('word'), without: t('without'), saying: t('saying'), guess: s.guess, turned: t('turned'), grew: t('grew'), pass: t('pass'), how: t('how'), events: [t('relive')].filter(Boolean) }; paint(); go(FIRST); };
+$('#skip').onclick = () => { const s = W.sample, t = q => W[q].list[s[q]]?.text || ''; demo = true; photo = ''; A = { ...BLANK, name: s.name, services: s.services, where: t('where'), word: t('word'), without: t('without'), saying: t('saying'), guess: s.guess, turned: t('turned'), grew: t('grew'), pass: t('pass'), how: t('how'), events: [t('relive')].filter(Boolean), tags: s.tags || [] }; paint(); go(FIRST); };
 /* the number follows the finger anywhere on the line; some phones only let you drag the logo itself */
 $$('.range').forEach(r => {
   const k = r.dataset.r, slide = e => { const b = r.getBoundingClientRect(), v = Math.round(Math.min(1, Math.max(0, (e.clientX - b.left - 28) / (b.width - 56))) * r.max); if (v !== (A[k] ?? 0)) set(k, v || null); };
@@ -314,6 +335,7 @@ const makeCard = async () => {
       { name: 'Sundays Made', value: A.services ?? '' },
       { name: `${name()} Is`, value: p.name }
     ],
+    love: A.tags,
     spare: [{ name: "Can't Unhear", value: A.saying }, { name: 'Thanksgiving Needs', value: A.without }]
   });
   const b = await new Promise(r => c.toBlob(r)); if (my !== job) return;
@@ -325,19 +347,20 @@ $('#pic input').onchange = e => { const f = e.target.files[0]; e.target.value = 
 $('#share').onclick = () => navigator.share({ files: [new File([blob], 'my-loveseal-wrapped.png', { type: 'image/png' })] }).catch(() => {});
 
 /* ---------- words to copy or send ---------- */
-const rows = () => [['Sundays', A.services == null ? '' : `${A.services} of ${max}`], ['Persona', W.personas.list[persona()].name], ['Saying I can\'t unhear', A.saying], ['Would relive', A.events.join(', ')], ['Top songs', A.songs.join(', ')], ['What turned me', A.turned], ['What grew me', A.grew], ['Taking to 2027', A.pass]].filter(r => r[1]).map(r => r.join(': '));
+const rows = () => [['Sundays', A.services == null ? '' : `${A.services} of ${max}`], ['Persona', W.personas.list[persona()].name], ['Saying I can\'t unhear', A.saying], ['Would relive', A.events.join(', ')], ['Top songs', A.songs.join(', ')], ['What turned me', A.turned], ['What grew me', A.grew], ['Taking to 2027', A.pass], ['Made my year', A.tags.join(', ')]].filter(r => r[1]).map(r => r.join(': '));
 const summary = () => [`${name()}'s LoveSeal ${W.year} Wrapped`, ...rows()].join('\n');
 const copy = async (b, text, ok) => { const was = b.dataset.t0 ??= b.textContent; try { await navigator.clipboard.writeText(text); b.textContent = ok; } catch { b.textContent = "Couldn't copy"; } setTimeout(() => { b.textContent = was; }, 2200); };
 $('#words').onclick = e => copy(e.currentTarget, summary(), 'Copied');
 $('#copy').onclick = e => copy(e.currentTarget, (A.tags.length ? A.tags.join(', ') + ': ' : '') + W.cta.caption, 'Copied. Tag them!');
-$('#own-tag').onsubmit = e => { e.preventDefault(); const i = $('#own-tag input'), v = i.value.trim(); if (!v) { i.focus(); return; } i.blur(); i.value = ''; if (!A.tags.includes(v)) set('tags', [...A.tags, v]); };
+$('#own-tag').onsubmit = e => { e.preventDefault(); const i = $('#own-tag input'), v = i.value.trim(); if (!v) { i.focus(); return; } i.value = ''; if (A.tags.length >= 6) return i.blur(); if (!A.tags.includes(v)) { set('tags', [...A.tags, v]); pop($('#heart')); hearts($('#heart')); } };
+$('#cheer').onclick = () => { const v = $('#own-tag input').value.trim(); if (v) $('#own-tag').requestSubmit(); go(cur + 1); };
 $('#tags').onclick = e => { const b = e.target.closest('[data-x]'); if (b) set('tags', A.tags.filter((_, i) => i !== +b.dataset.x)); };
-$('#send').onclick = () => { const more = [['Live broadcasts, my guess', A.guess], ['How I will share it', A.how], ['7:30 on Sunday', A.where], ['When the word gets intense', A.word], ['Thanksgiving needs', A.without], ['Sent love to', A.love.join(', ')], ['Made my year', A.tags.join(', ')]].filter(r => r[1]).map(r => r.join(': ')); $('#send').href = `https://wa.me/${String(W.cta.sendTo).replace(/\D/g, '')}?text=${encodeURIComponent([summary(), ...more].join('\n'))}`; };
+$('#send').onclick = () => { const more = [['Live broadcasts, my guess', A.guess], ['How I will share it', A.how], ['7:30 on Sunday', A.where], ['When the word gets intense', A.word], ['Thanksgiving needs', A.without], ['Sent love to', A.love.join(', ')]].filter(r => r[1]).map(r => r.join(': ')); $('#send').href = `https://wa.me/${String(W.cta.sendTo).replace(/\D/g, '')}?text=${encodeURIComponent([summary(), ...more].join('\n'))}`; };
 $('#mycard').onclick = () => go(slides.findIndex(s => s.id === 'card'));
 $('#again').onclick = () => { demo = false; A = { ...BLANK }; dark = false; team = disc = 0; if (photo) URL.revokeObjectURL(photo); photo = ''; try { localStorage.removeItem(KEY); } catch {} paint(); go(0); };
 
 /* ---------- start ---------- */
-paint();
+paint(); document.fonts?.load('900 40px Figtree').then(paint).catch(() => {});
 const fromHash = () => Math.max(0, slides.findIndex(s => '#' + s.id === location.hash));
 addEventListener('hashchange', () => go(fromHash())); go(fromHash());
 /* fetch the question pictures early, so each one is ready when it fills the screen */
