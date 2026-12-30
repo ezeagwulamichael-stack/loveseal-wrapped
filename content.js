@@ -115,11 +115,20 @@ window.WRAP = {
     unit:   "broadcasts, roughly",
     start:  "Slide to your guess",    // shown until they choose
     done:   "Hold that thought. We'll come back to it.",
+    img:    "images/p-ghost.jpg",
     button: "That's my guess"
   },
   turned: {
     title: "Which series, meeting or conference caused you to majorly turn and change inwardly this year?",
-    options: ["Apostolic Prophetic Conclave", "Family ForeverONE'26", "SMFLX Campmeeting", "WOTH Camp Meeting", "The Worship Way", "The Tabernacle of David", "The Great Harvest"],
+    list: [
+      { text: "Apostolic Prophetic Conclave", img: "images/listening.jpg" },
+      { text: "Family ForeverONE'26", img: "images/foreverone.jpg" },
+      { text: "SMFLX Campmeeting", img: "images/smflx.jpg" },
+      { text: "WOTH Camp Meeting", img: "images/yellow.jpg" },
+      { text: "The Worship Way", img: "images/worshipway26.jpg" },
+      { text: "The Tabernacle of David", img: "images/wide.jpg" },
+      { text: "The Great Harvest", img: "images/raise.jpg" }
+    ],
     own:   "Or type another one"
   },
   grew: {
@@ -132,7 +141,13 @@ window.WRAP = {
   },
   how: {
     title:   "And how will you get it to them?",
-    options: ["Send them the link", "Post it on my status", "Listen to it with a friend", "Play it at home", "Tell it in my own words"],
+    list: [
+      { text: "Send them the link", img: "images/yellow.jpg" },
+      { text: "Post it on my status", img: "images/twins.jpg" },
+      { text: "Listen to it with a friend", img: "images/together.jpg" },
+      { text: "Play it at home", img: "images/couple.jpg" },
+      { text: "Tell it in my own words", img: "images/denim.jpg" }
+    ],
     own:     "Or type your own way"
   },
 
@@ -229,6 +244,7 @@ window.WRAP = {
   count: {
     n:     192,        // live broadcasts on YouTube this year. If it is "", the screen shows only the member's guess
     title: "We kept the word on air",
+    img:   "images/hall.jpg",
     unit:  "live broadcasts this year",
     wait:  "That's your guess. The real count is on its way.",
     rows:  [{ n: "626", label: "hours on air" }, { n: "197K", label: "views on YouTube" }]
@@ -239,11 +255,11 @@ window.WRAP = {
     mine:  "Your pick",
     line:  "Counted by Sundays that carried the theme in the broadcast title.",
     list: [            // n: how many Sundays
-      { n: 7, name: "The Tabernacle of David",   line: "A people who worship in spirit and truth. October and November." },
-      { n: 6, name: "The Whole Duty of Man",     line: "My Father's business, and the heavenly vision. May to August." },
-      { n: 5, name: "Awake in His Likeness",     line: "The theme that opened the year. January and February." },
-      { n: 4, name: "Ascending Higher",          line: "The climb through Easter. March and April." },
-      { n: 3, name: "Appearing of Jesus Christ", line: "September, after the Conclave." }
+      { n: 7, name: "The Tabernacle of David", img: "images/wide.jpg",   line: "A people who worship in spirit and truth. October and November." },
+      { n: 6, name: "The Whole Duty of Man", img: "images/lookup.jpg",     line: "My Father's business, and the heavenly vision. May to August." },
+      { n: 5, name: "Awake in His Likeness", img: "images/lift.jpg",     line: "The theme that opened the year. January and February." },
+      { n: 4, name: "Ascending Higher", img: "images/red.jpg",          line: "The climb through Easter. March and April." },
+      { n: 3, name: "Appearing of Jesus Christ", img: "images/braids.jpg", line: "September, after the Conclave." }
     ]
   },
   series: {
@@ -252,16 +268,17 @@ window.WRAP = {
     mine:  "Your pick",
     line:  "Messages in each YouTube playlist.",
     list: [            // n: how many messages
-      { n: 15, name: "The Great Harvest",               line: "The Church and the household of faith" },
-      { n: 11, name: "Full of the Holy Ghost and Fire", line: "Spirit, mind, emotions and body" },
-      { n: 9,  name: "Living the Miraculous",           line: "Abounding in grace, faith and love" },
-      { n: 7,  name: "Vision of the Harvest",           line: "Reaching the unsaved in the latter times" },
-      { n: 5,  name: "A Call to Discipleship",          line: "Raising God's own kind" }
+      { n: 15, name: "The Great Harvest", img: "images/raise.jpg",               line: "The Church and the household of faith" },
+      { n: 11, name: "Full of the Holy Ghost and Fire", img: "images/point.jpg", line: "Spirit, mind, emotions and body" },
+      { n: 9,  name: "Living the Miraculous", img: "images/tears.jpg",           line: "Abounding in grace, faith and love" },
+      { n: 7,  name: "Vision of the Harvest", img: "images/notebook.jpg",           line: "Reaching the unsaved in the latter times" },
+      { n: 5,  name: "A Call to Discipleship", img: "images/bible.jpg",          line: "Raising God's own kind" }
     ]
   },
   /* pick: the wording of the matching answer in "turned", when it is not the same as the name */
   meet1: {
     title: "Major meetings, Jan to July",
+    img:   "images/smflx.jpg",
     mine:  "Your pick",
     list: [
       { when: "5–31 Jan", name: "Fasting and Prayer Call Up",       line: "A month of early morning devotion" },
@@ -276,6 +293,7 @@ window.WRAP = {
   },
   meet2: {
     title: "Major meetings, Aug to Dec",
+    img:   "images/six.jpg",
     mine:  "Your pick",
     list: [
       { when: "Aug",       name: "BECON'26 season",              line: "Special midweek services before and after" },
@@ -290,6 +308,7 @@ window.WRAP = {
   },
   streams: {
     title: "The streams everyone showed up for",
+    img:   "images/three.jpg",
     list: [            // n: views on YouTube
       { n: "6.1K", name: "Bridal Grooming and Blessings",         line: "31 October" },
       { n: "4.5K", name: "RKO's Diamond Jubilee",                 line: "19 July" },
@@ -301,6 +320,7 @@ window.WRAP = {
   },
   kept: {
     title: "What the word kept saying",
+    img:   "images/attentive.jpg",
     list: [
       { name: "Know your redemption",   line: "Salvation is more than escaping hell. It frees you, restores fellowship and sets you up to grow." },
       { name: "Grow after new birth",   line: "Being born again starts the harvest. God is still working on the field." },
@@ -319,6 +339,7 @@ window.WRAP = {
   },
   growth: {
     title:  "Look what the word did in you",
+    img:    "images/p-worship.jpg",   // beside an answer the member typed
     turned: "What turned you",
     grew:   "What grew you",
     pass:   "What you're taking to 2027"

@@ -10,10 +10,8 @@ const pic = s => !s ? 'images/logo.png' : s.startsWith('art:') ? ART.poster(s.sl
 /* the two questions whose options come from lists further down the content file */
 W.saying.list = W.sayings.list.filter(x => x.text).map(x => ({ text: x.text, img: x.full || x.img }));
 W.relive.list = W.calendar.list.map(x => ({ text: x.name, img: x.img }));
-W.turned.list = W.turned.options.map(text => ({ text }));
-W.grew.list = W.series.list.map(x => ({ text: x.name }));
-W.pass.list = W.themes.list.map(x => ({ text: x.name }));
-W.how.list = W.how.options.map(text => ({ text }));
+W.grew.list = W.series.list.map(x => ({ text: x.name, img: x.img }));
+W.pass.list = W.themes.list.map(x => ({ text: x.name, img: x.img }));
 
 /* ---------- answers: kept on this phone only ---------- */
 const KEY = `loveseal-answers-${W.year}-v3`, max = +W.numbers.list[0].n || 52;
@@ -34,17 +32,19 @@ const quiz = (id, bg, fg, art) => ({ id, bg, fg, art, ask: true, html: `
     <div class="main"><h2 class="in">${esc(W[id].title)}</h2><div class="opts">${W[id].list.map((x, i) => `<button class="in${x.img ? ' has' : ''}" style="--i:${i + 1}" data-q="${id}" data-o="${i}">${x.img ? `<img class="th" src="${esc(pic(x.img))}" alt="">` : ''}<span>${esc(x.text)}</span>${CHEV}<i>${SEAL}</i></button>`).join('')}</div></div>` });
 
 /* a number to slide to, and a question answered by tapping a short line or typing one */
-const slider = (k, title, max, unit, button) => `
-    <div class="main"><h2 class="in">${esc(title)}</h2><div class="tally in" data-tally="${k}" style="--i:1"><output></output><p>${esc(unit)}<b></b></p></div>
+const slider = (k, title, max, unit, button, img) => `
+    <div class="main"><h2 class="in">${esc(title)}</h2>${img ? `<img class="band in" style="--i:1" src="${esc(pic(img))}" alt="">` : ''}<div class="tally in" data-tally="${k}" style="--i:1"><output></output><p>${esc(unit)}<b></b></p></div>
     <div class="stack in" style="--i:2"><input class="range" data-r="${k}" type="range" min="0" value="0" max="${max}" aria-label="${esc(title)}"><button class="btn" data-lock="${k}">${esc(button)}</button></div></div>`;
-const lines = id => `<div class="opts tight">${W[id].list.map((x, i) => `<button class="in" style="--i:${i + 1}" data-q="${id}" data-o="${i}"><span>${esc(x.text)}</span>${CHEV}<i>${SEAL}</i></button>`).join('')}</div>
-    <form class="say own in" style="--i:${W[id].list.length + 1}" data-own="${id}"><input aria-label="${esc(W[id].own)}" placeholder="${esc(W[id].own)}" maxlength="60" autocomplete="off" enterkeyhint="done"><button>Add</button></form>`;
+/* the same tap-to-answer slide, with a bar along the bottom for typing another answer */
+const asks = (id, bg, fg, art) => { const q = quiz(id, bg, fg, art); return { ...q, warm: true, html: `${q.html}
+    <div class="dock"><form class="say own" data-own="${id}"><input aria-label="${esc(W[id].own)}" placeholder="${esc(W[id].own)}" maxlength="60" autocomplete="off" enterkeyhint="done"><button>Add</button></form></div>` }; };
+const title = t => `<div class="ttl"><h2 class="in">${esc(t.title)}</h2><img class="in" style="--i:2" src="${esc(pic(t.img))}" alt=""></div>`;
 
 /* the answer screens: bars with a number, and a dated list. The member's own answers are marked */
 const bars = (id, bg, fg, art) => { const t = W[id], top = Math.max(...t.list.map(x => x.n)); return { id, bg, fg, art, warm: true, html: `
-    <div class="main barlist"><h2 class="in">${esc(t.title)}</h2><ol>${li(t.list, x => `<div data-th="${esc(x.name)}"><strong>${esc(x.name)}<em>${SEAL}${esc(t.mine)}</em></strong><b data-n="${x.n}">${x.n}</b><i style="--w:${x.n / top * 100}%"></i><p>${esc(x.line)}</p></div>`)}</ol><p class="sm in" style="--i:7">${esc(t.line)}</p></div>${foot(t.note)}` }; };
+    <div class="main barlist"><h2 class="in">${esc(t.title)}</h2><ol>${li(t.list, x => `<div data-th="${esc(x.name)}"><img src="${esc(pic(x.img))}" alt=""><strong>${esc(x.name)}<em>${SEAL}${esc(t.mine)}</em></strong><b data-n="${x.n}">${x.n}</b><i style="--w:${x.n / top * 100}%"></i><p>${esc(x.line)}</p></div>`)}</ol><p class="sm in" style="--i:7">${esc(t.line)}</p></div>${foot(t.note)}` }; };
 const dates = (id, bg, fg, art) => ({ id, bg, fg, art, warm: true, html: `
-    <div class="main dates"><h2 class="in">${esc(W[id].title)}</h2><ol>${li(W[id].list, x => `<div data-th="${esc(x.pick || x.name)}"><b>${esc(x.when)}</b><p><strong>${esc(x.name)}<em>${SEAL}${esc(W[id].mine)}</em></strong>${esc(x.line)}</p></div>`)}</ol></div>${foot('')}` });
+    <div class="main dates">${title(W[id])}<ol>${li(W[id].list, x => `<div data-th="${esc(x.pick || x.name)}"><b>${esc(x.when)}</b><p><strong>${esc(x.name)}<em>${SEAL}${esc(W[id].mine)}</em></strong>${esc(x.line)}</p></div>`)}</ol></div>${foot('')}` });
 
 const slides = [
   { id: 'hello', bg: 'coral', fg: 'night', ask: true, html: `
@@ -56,20 +56,40 @@ const slides = [
 
   { id: 'sundays', bg: 'pink', fg: 'night', ask: true, art: 'songs', html: slider('services', W.sundays.title, max, `of ${max} Sundays`, W.sundays.button) },
 
+  { id: 'guess', bg: 'brick', fg: 'white', ask: true, warm: true, art: 'emberA', html: slider('guess', W.guess.title, W.guess.max, W.guess.unit, W.guess.button, W.guess.img) },
+  asks('turned', 'amber', 'night', 'emberB'),
+  asks('grew', 'cocoa', 'white', 'emberC'),
+  asks('pass', 'brick', 'white', 'emberA'),
+  asks('how', 'amber', 'night', 'emberB'),
+
   quiz('where', 'lemon', 'night'),
   quiz('word', 'coral', 'night'),
   quiz('without', 'royal', 'white'),
   quiz('saying', 'mustard', 'night', 'sayings'),
   quiz('relive', 'lilac', 'night', 'calendar'),
-  { id: 'guess', bg: 'brick', fg: 'white', ask: true, warm: true, art: 'emberA', html: slider('guess', W.guess.title, W.guess.max, W.guess.unit, W.guess.button) },
-  { id: 'turned', bg: 'amber', fg: 'night', ask: true, warm: true, art: 'emberB', html: `<div class="main"><h2 class="in">${esc(W.turned.title)}</h2>${lines('turned')}</div>` },
-  { id: 'grew', bg: 'cocoa', fg: 'white', ask: true, warm: true, art: 'emberC', html: `<div class="main"><h2 class="in">${esc(W.grew.title)}</h2>${lines('grew')}</div>` },
-  { id: 'pass', bg: 'brick', fg: 'white', ask: true, warm: true, art: 'emberA', html: `<div class="main"><h2 class="in">${esc(W.pass.title)}</h2>${lines('pass')}</div>` },
-  { id: 'how', bg: 'amber', fg: 'night', ask: true, warm: true, art: 'emberB', html: `<div class="main"><h2 class="in">${esc(W.how.title)}</h2>${lines('how')}</div>` },
 
   { id: 'cover', bg: 'lemon', fg: 'night', art: 'yours', html: `
     <div class="main"><h2 class="in" id="dear"></h2><div id="year" class="in" style="--i:2;--img:url('${esc(W.cover.img)}')" aria-label="${W.year}"><span>${String(W.year).slice(0, 2)}</span><span>${String(W.year).slice(2)}</span></div>
     <p class="lead in" style="--i:4">${esc(W.cover.line)}</p><p class="hintp in" style="--i:5">${esc(W.cover.hint)}</p></div>${foot('')}` },
+
+  { id: 'count', bg: 'amber', fg: 'night', warm: true, art: 'emberB', html: `
+    <div class="main"><img class="band in" src="${esc(pic(W.count.img))}" alt=""><h2 class="in">${esc(W.count.title)}</h2><div id="total" class="in" style="--i:1"></div><div class="in" style="--i:2"><p class="lead"></p><p class="ask"></p></div>
+    <ul class="in" style="--i:3">${W.count.rows.map(x => `<li><b>${esc(x.n)}</b>${esc(x.label)}</li>`).join('')}</ul></div>${foot('')}` },
+  dates('meet1', 'brick', 'white', 'emberA'),
+  dates('meet2', 'cocoa', 'white', 'emberC'),
+  { id: 'streams', bg: 'amber', fg: 'night', warm: true, art: 'emberB', html: `
+    <div class="main">${title(W.streams)}<ol>${li(W.streams.list, x => `<div><b>${esc(x.n)}</b><p><strong>${esc(x.name)}</strong>${esc(x.line)}</p></div>`)}</ol>
+    <div id="long" class="in" style="--i:7"><p>${esc(W.streams.long.label)}</p><b>${esc(W.streams.long.n)}</b><p>${esc(W.streams.long.line)}</p></div></div>${foot('')}` },
+  bars('series', 'cocoa', 'white', 'emberC'),
+  { id: 'kept', bg: 'amber', fg: 'night', warm: true, art: 'emberB', html: `
+    <div class="main">${title(W.kept)}<ol>${li(W.kept.list, x => `<strong>${esc(x.name)}</strong><p>${esc(x.line)}</p>`)}</ol></div>${foot('')}` },
+  bars('themes', 'cocoa', 'white', 'emberC'),
+  { id: 'emphasis', bg: 'brick', fg: 'white', warm: true, art: 'emberD', html: `
+    <div class="main"><p class="ask in">${esc(W.emphasis.top)}</p><h2 class="in" style="--i:1">${esc(W.emphasis.title)}</h2><img class="in" style="--i:2" src="${esc(pic(W.emphasis.img))}" alt="Pst. Thompson Ehima preaching"><p class="say2 in" style="--i:3">${esc(W.emphasis.line)}</p>
+    <ol>${li(W.emphasis.list, (x, i) => `<b>${i + 1}</b><span>${esc(x)}</span>`)}</ol><p class="ask in" style="--i:7">${esc(W.emphasis.verses)}</p></div>${foot('')}` },
+
+  { id: 'growth', bg: 'amber', fg: 'night', warm: true, art: 'emberB', html: `
+    <div class="main"><h2 class="in">${esc(W.growth.title)}</h2><ol>${li(['turned', 'grew', 'pass'], k => `<div data-w="${k}"><div><p class="ask">${esc(W.growth[k])}</p><strong></strong>${k === 'pass' ? '<small></small>' : ''}</div><img alt=""></div>`)}</ol></div>${foot('')}` },
 
   { id: 'numbers', bg: 'grape', fg: 'white', art: 'teams', html: `
     <div class="main"><h2 class="in">${esc(W.numbers.title)}</h2><div id="top1" class="in" style="--i:1"><img src="${esc(pic(W.numbers.img))}" alt=""><b data-n="${esc(W.numbers.list[0].n)}">${esc(W.numbers.list[0].n)}</b></div><p id="made" class="ask in" style="--i:2"></p>
@@ -104,25 +124,6 @@ const slides = [
     <div class="row in dark" style="--i:3">${ART.BLOOP.lights}<p>${esc(W.bloopers.lights)}</p></div>
     <div class="row in" style="--i:5">${ART.BLOOP.rug}<p>${esc(W.bloopers.rug)}</p></div>
     <div class="stack in" style="--i:7"><p class="ask">${esc(W.bloopers.end)}</p>${W.bloopers.give ? `<p class="ask">${esc(W.bloopers.give)}</p>` : ''}<button class="btn" id="nepa"></button></div></div>${foot('')}` },
-
-  { id: 'count', bg: 'amber', fg: 'night', warm: true, art: 'emberB', html: `
-    <div class="main"><h2 class="in">${esc(W.count.title)}</h2><div id="total" class="in" style="--i:1"></div><div class="in" style="--i:2"><p class="lead"></p><p class="ask"></p></div>
-    <ul class="in" style="--i:3">${W.count.rows.map(x => `<li><b>${esc(x.n)}</b>${esc(x.label)}</li>`).join('')}</ul></div>${foot('')}` },
-  dates('meet1', 'brick', 'white', 'emberA'),
-  dates('meet2', 'cocoa', 'white', 'emberC'),
-  { id: 'streams', bg: 'amber', fg: 'night', warm: true, art: 'emberB', html: `
-    <div class="main"><h2 class="in">${esc(W.streams.title)}</h2><ol>${li(W.streams.list, x => `<div><b>${esc(x.n)}</b><p><strong>${esc(x.name)}</strong>${esc(x.line)}</p></div>`)}</ol>
-    <div id="long" class="in" style="--i:7"><p>${esc(W.streams.long.label)}</p><b>${esc(W.streams.long.n)}</b><p>${esc(W.streams.long.line)}</p></div></div>${foot('')}` },
-  bars('series', 'cocoa', 'white', 'emberC'),
-  { id: 'kept', bg: 'amber', fg: 'night', warm: true, art: 'emberB', html: `
-    <div class="main"><h2 class="in">${esc(W.kept.title)}</h2><ol>${li(W.kept.list, x => `<strong>${esc(x.name)}</strong><p>${esc(x.line)}</p>`)}</ol></div>${foot('')}` },
-  bars('themes', 'cocoa', 'white', 'emberC'),
-  { id: 'emphasis', bg: 'brick', fg: 'white', warm: true, art: 'emberD', html: `
-    <div class="main"><p class="ask in">${esc(W.emphasis.top)}</p><h2 class="in" style="--i:1">${esc(W.emphasis.title)}</h2><img class="in" style="--i:2" src="${esc(pic(W.emphasis.img))}" alt="Pst. Thompson Ehima preaching"><p class="say2 in" style="--i:3">${esc(W.emphasis.line)}</p>
-    <ol>${li(W.emphasis.list, (x, i) => `<b>${i + 1}</b><span>${esc(x)}</span>`)}</ol><p class="ask in" style="--i:7">${esc(W.emphasis.verses)}</p></div>${foot('')}` },
-
-  { id: 'growth', bg: 'amber', fg: 'night', warm: true, art: 'emberB', html: `
-    <div class="main"><h2 class="in">${esc(W.growth.title)}</h2><ol>${li(['turned', 'grew', 'pass'], k => `<div data-w="${k}"><p class="ask">${esc(W.growth[k])}</p><strong></strong>${k === 'pass' ? '<small></small>' : ''}</div>`)}</ol></div>${foot('')}` },
 
   { id: 'card', bg: 'royal', fg: 'white', html: `
     <div class="main"><h2 class="in" id="ctitle"></h2><img id="shotcard" alt="Your card is being made">
@@ -194,7 +195,7 @@ function paint() {
   g.querySelector('.lead').textContent = real ? W.count.unit : W.count.wait;
   g.querySelector('.ask').textContent = !real || !A.guess ? '' : off === 0 ? `You guessed ${A.guess}. Spot on. Were you counting?` : `You guessed ${A.guess}. ${off <= 10 ? 'So close!' : A.guess < real ? 'We went live more than you thought.' : 'You were generous.'}`;
   $$('[data-th]').forEach(e => e.classList.toggle('mine', [A.turned, A.grew, A.pass].includes(e.dataset.th)));
-  $$('[data-w]').forEach(e => { const k = e.dataset.w; e.parentNode.hidden = !A[k]; e.querySelector('strong').textContent = A[k]; if (k === 'pass') e.querySelector('small').textContent = A.how; });
+  $$('[data-w]').forEach(e => { const k = e.dataset.w; e.parentNode.hidden = !A[k]; e.querySelector('strong').textContent = A[k]; const p = pic(W[k].list.find(x => x.text === A[k])?.img || W.growth.img), m = e.querySelector('img'); if (m.getAttribute('src') !== p) m.src = p; if (k === 'pass') e.querySelector('small').textContent = A.how; });
   $$('[data-s]').forEach(e => e.classList.toggle('mine', e.dataset.s === A.saying));
   $$('[data-e]').forEach((b, i) => { const k = A.events.indexOf(W.calendar.list[i].name); b.setAttribute('aria-pressed', k >= 0); b.classList.toggle('first', k === 0); b.querySelector('.tick b').textContent = k >= 0 ? k + 1 : ''; });
   $$('[data-g]').forEach(b => { const k = A.songs.indexOf(b.dataset.g); b.setAttribute('aria-pressed', k >= 0); b.querySelector('.heart span').textContent = k >= 0 ? k + 1 : ''; });
@@ -273,7 +274,7 @@ $$('[data-q]').forEach(b => b.onclick = () => {
   const done = () => { if (!busy) return; busy = false; if (cur === at) go(cur + 1); const s = $('#shot'); s.classList.add('bye'); setTimeout(() => { s.hidden = true; s.classList.remove('bye'); }, 320); };
   setTimeout(() => {
     if (!x.img) return done();
-    const s = $('#shot'), all = [x.img, ...(x.more || [])], t = setTimeout(done, 1700 + (all.length - 1) * 350); s.className = x.img.startsWith('art:') ? 'drawn' : ''; s.innerHTML = `${all.map((p, i) => `<img src="${esc(pic(p))}" alt="" style="--d:${i * .65}s">`).join('')}<div><span>${SEAL}</span><p>${esc(x.text)}</p>${x.credit ? `<small>${esc(x.credit)}</small>` : ''}</div>`; s.hidden = false; s.onclick = () => { clearTimeout(t); done(); };
+    const s = $('#shot'), all = [x.img, ...(x.more || [])], t = setTimeout(done, 1700 + (all.length - 1) * 350); s.className = x.img.startsWith('art:') ? 'drawn' : slides[at].warm ? 'warm' : ''; s.innerHTML = `${all.map((p, i) => `<img src="${esc(pic(p))}" alt="" style="--d:${i * .65}s">`).join('')}<div><span>${SEAL}</span><p>${esc(x.text)}</p>${x.credit ? `<small>${esc(x.credit)}</small>` : ''}</div>`; s.hidden = false; s.onclick = () => { clearTimeout(t); done(); };
   }, x.img ? 380 : 750);
 });
 
@@ -340,5 +341,5 @@ paint();
 const fromHash = () => Math.max(0, slides.findIndex(s => '#' + s.id === location.hash));
 addEventListener('hashchange', () => go(fromHash())); go(fromHash());
 /* fetch the question pictures early, so each one is ready when it fills the screen */
-addEventListener('load', () => setTimeout(() => ['where', 'word', 'without', 'saying', 'relive'].forEach(q => W[q].list.forEach(x => [x.img, ...(x.more || [])].forEach(p => { if (p) new Image().src = pic(p); }))), 500));
+addEventListener('load', () => setTimeout(() => ['turned', 'grew', 'pass', 'how', 'where', 'word', 'without', 'saying', 'relive'].forEach(q => W[q].list.forEach(x => [x.img, ...(x.more || [])].forEach(p => { if (p) new Image().src = pic(p); }))), 500));
 }
