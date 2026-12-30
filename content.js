@@ -142,10 +142,10 @@ window.WRAP = {
   how: {
     title:   "And how will you get it to them?",
     list: [
-      { text: "Send them the link", img: "images/yellow.jpg" },
-      { text: "Post it on my status", img: "images/twins.jpg" },
-      { text: "Listen to it with a friend", img: "images/together.jpg" },
-      { text: "Play it at home", img: "images/couple.jpg" },
+      { text: "Send them the link", img: "images/sendlink.jpg" },
+      { text: "Post it on my status", img: "images/status.jpg" },
+      { text: "Listen to it with a friend", img: "images/listenfriend.jpg", full: "images/listenfriend-full.jpg" },
+      { text: "Play it at home", img: "images/playhome.jpg" },
       { text: "Tell it in my own words", img: "images/denim.jpg" }
     ],
     own:     "Or type your own way"
@@ -255,11 +255,11 @@ window.WRAP = {
     mine:  "Your pick",
     line:  "Counted by Sundays that carried the theme in the broadcast title.",
     list: [            // n: how many Sundays
-      { n: 7, name: "The Tabernacle of David", img: "images/wide.jpg",   line: "A people who worship in spirit and truth. October and November." },
-      { n: 6, name: "The Whole Duty of Man", img: "images/lookup.jpg",     line: "My Father's business, and the heavenly vision. May to August." },
-      { n: 5, name: "Awake in His Likeness", img: "images/lift.jpg",     line: "The theme that opened the year. January and February." },
-      { n: 4, name: "Ascending Higher", img: "images/red.jpg",          line: "The climb through Easter. March and April." },
-      { n: 3, name: "Appearing of Jesus Christ", img: "images/braids.jpg", line: "September, after the Conclave." }
+      { n: 7, name: "The Tabernacle of David", img: "images/pte-smile.jpg",   line: "A people who worship in spirit and truth. October and November." },
+      { n: 6, name: "The Whole Duty of Man", img: "images/pte-point.jpg",     line: "My Father's business, and the heavenly vision. May to August." },
+      { n: 5, name: "Awake in His Likeness", img: "images/pte-kneel.jpg",     line: "The theme that opened the year. January and February." },
+      { n: 4, name: "Ascending Higher", img: "images/word-mic.jpg",          line: "The climb through Easter. March and April." },
+      { n: 3, name: "Appearing of Jesus Christ", img: "images/pte-teach.jpg", line: "September, after the Conclave." }
     ]
   },
   series: {
@@ -268,10 +268,10 @@ window.WRAP = {
     mine:  "Your pick",
     line:  "Messages in each YouTube playlist.",
     list: [            // n: how many messages
-      { n: 15, name: "The Great Harvest", img: "images/raise.jpg",               line: "The Church and the household of faith" },
-      { n: 11, name: "Full of the Holy Ghost and Fire", img: "images/point.jpg", line: "Spirit, mind, emotions and body" },
-      { n: 9,  name: "Living the Miraculous", img: "images/tears.jpg",           line: "Abounding in grace, faith and love" },
-      { n: 7,  name: "Vision of the Harvest", img: "images/notebook.jpg",           line: "Reaching the unsaved in the latter times" },
+      { n: 15, name: "The Great Harvest", img: "images/pte-shout.jpg",               line: "The Church and the household of faith" },
+      { n: 11, name: "Full of the Holy Ghost and Fire", img: "images/word-mustapha.jpg", line: "Spirit, mind, emotions and body" },
+      { n: 9,  name: "Living the Miraculous", img: "images/word-listen.jpg",           line: "Abounding in grace, faith and love" },
+      { n: 7,  name: "Vision of the Harvest", img: "images/pte-seat.jpg",           line: "Reaching the unsaved in the latter times" },
       { n: 5,  name: "A Call to Discipleship", img: "images/bible.jpg",          line: "Raising God's own kind" }
     ]
   },

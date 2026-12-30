@@ -274,7 +274,7 @@ $$('[data-q]').forEach(b => b.onclick = () => {
   const done = () => { if (!busy) return; busy = false; if (cur === at) go(cur + 1); const s = $('#shot'); s.classList.add('bye'); setTimeout(() => { s.hidden = true; s.classList.remove('bye'); }, 320); };
   setTimeout(() => {
     if (!x.img) return done();
-    const s = $('#shot'), all = [x.img, ...(x.more || [])], t = setTimeout(done, 1700 + (all.length - 1) * 350); s.className = x.img.startsWith('art:') ? 'drawn' : slides[at].warm ? 'warm' : ''; s.innerHTML = `${all.map((p, i) => `<img src="${esc(pic(p))}" alt="" style="--d:${i * .65}s">`).join('')}<div><span>${SEAL}</span><p>${esc(x.text)}</p>${x.credit ? `<small>${esc(x.credit)}</small>` : ''}</div>`; s.hidden = false; s.onclick = () => { clearTimeout(t); done(); };
+    const s = $('#shot'), all = [x.full || x.img, ...(x.more || [])], t = setTimeout(done, 1700 + (all.length - 1) * 350); s.className = x.img.startsWith('art:') ? 'drawn' : slides[at].warm ? 'warm' : ''; s.innerHTML = `${all.map((p, i) => `<img src="${esc(pic(p))}" alt="" style="--d:${i * .65}s">`).join('')}<div><span>${SEAL}</span><p>${esc(x.text)}</p>${x.credit ? `<small>${esc(x.credit)}</small>` : ''}</div>`; s.hidden = false; s.onclick = () => { clearTimeout(t); done(); };
   }, x.img ? 380 : 750);
 });
 
@@ -341,5 +341,5 @@ paint();
 const fromHash = () => Math.max(0, slides.findIndex(s => '#' + s.id === location.hash));
 addEventListener('hashchange', () => go(fromHash())); go(fromHash());
 /* fetch the question pictures early, so each one is ready when it fills the screen */
-addEventListener('load', () => setTimeout(() => ['turned', 'grew', 'pass', 'how', 'where', 'word', 'without', 'saying', 'relive'].forEach(q => W[q].list.forEach(x => [x.img, ...(x.more || [])].forEach(p => { if (p) new Image().src = pic(p); }))), 500));
+addEventListener('load', () => setTimeout(() => ['turned', 'grew', 'pass', 'how', 'where', 'word', 'without', 'saying', 'relive'].forEach(q => W[q].list.forEach(x => [x.img, x.full, ...(x.more || [])].forEach(p => { if (p) new Image().src = pic(p); }))), 500));
 }
